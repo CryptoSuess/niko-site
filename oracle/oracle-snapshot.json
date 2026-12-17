@@ -1,0 +1,14 @@
+{
+  "source": "GeckoTerminal public API",
+  "fetched_at": "2026-12-16T16:47:38-05:00",
+  "token": "NIKO",
+  "network": "base",
+  "token_address": "0x422273666d77f504e30e2573c063c7c50cce8453",
+  "pool_address": "0xa800f8f40afe96c15eab496c7194f84cae486990",
+  "price_usd": "0.00000300321250883963",
+  "change_24h_pct": "0",
+  "liquidity_usd": "2373.0897",
+  "volume_24h_usd": "0.0",
+  "holders": 2757,
+  "fdv_usd": "2252.4092515812"
+}
