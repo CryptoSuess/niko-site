@@ -162,14 +162,14 @@
                 <img class="brand-logo small" src="/assets/niko-wolf.svg" alt="$NIKO">
                 <div class="brand-name">$NIKO</div>
             </div>
-            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
                 <span class="hamburger"></span>
             </button>
             <div class="links">
                 <a href="/">About</a>
                 <a href="/#token">Token</a>
                 <a href="/#links">Links</a>
-                <a class="btn secondary" href="/wolfpaper.html">📜 Wolf Paper</a>
+                <a class="btn secondary" href="/wolfpaper.html" aria-current="page">📜 Wolf Paper</a>
                 <a class="btn secondary" href="/saga.html">📖 The Saga</a>
                 <a class="btn buy"
                     href="https://app.uniswap.org/explore/tokens/base/0x422273666d77f504e30e2573c063c7c50cce8453"
@@ -506,6 +506,12 @@
             toggle.addEventListener('click', () => {
                 const isOpen = nav.classList.toggle('open');
                 toggle.setAttribute('aria-expanded', String(isOpen));
+            });
+            nav.querySelectorAll('.links a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                });
             });
         })();
 

@@ -1,8 +1,12 @@
 (function initSaga() {
   const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+  const BEAT_LENGTH = 34;
   const statusEl = document.getElementById('saga-status');
+  const announceEl = document.getElementById('saga-announce');
   const view = document.getElementById('chapter-view');
   const rail = document.getElementById('chapter-rail');
+  const toTop = document.getElementById('to-top');
+  const progressBar = document.getElementById('book-progress-bar');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let total = 0;
@@ -38,16 +42,17 @@
   }
 
   function appendBody(parent, body) {
-    const blocks = String(body).split(/\n{2,}/);
+    const blocks = String(body).replace(/\r\n/g, '\n').split(/\n{2,}/);
     for (const block of blocks) {
-      const trimmed = block.trim();
-      if (!trimmed) continue;
+      const text = block.replace(/^\n+|\n+$/g, '');
+      if (text.trim() === '') continue;
       const p = document.createElement('p');
-      const lines = trimmed.split('\n');
+      const lines = text.split('\n');
       lines.forEach((line, index) => {
         if (index > 0) p.appendChild(document.createElement('br'));
-        p.appendChild(document.createTextNode(line.trim()));
+        p.appendChild(document.createTextNode(line));
       });
+      if (!text.includes('\n') && text.trim().length <= BEAT_LENGTH) p.classList.add('is-beat');
       parent.appendChild(p);
     }
   }
@@ -83,87 +88,138 @@
     return nav;
   }
 
-  function kickerFor(n) {
+  function appendBanner(n) {
     const act = actFor(n);
-    if (!act) return null;
+    if (!act) return;
+    const banner = document.createElement('header');
+    banner.className = 'chapter-banner';
     const kicker = document.createElement('p');
     kicker.className = 'chapter-kicker';
-    kicker.textContent = `Act ${roman(act.number)} · ${act.title}`;
-    return kicker;
+    kicker.textContent = `Act ${roman(act.number)}`;
+    const name = document.createElement('p');
+    name.className = 'chapter-act-name';
+    name.textContent = act.title;
+    banner.append(kicker, name);
+    view.appendChild(banner);
   }
 
-  function focusHeading(heading) {
+  function makeHeading(n, visibleTitle, accessiblePrefix) {
+    const row = document.createElement('div');
+    row.className = 'chapter-heading';
+    const num = document.createElement('p');
+    num.className = 'chapter-num';
+    num.setAttribute('aria-hidden', 'true');
+    num.textContent = String(n).padStart(2, '0');
+    const heading = document.createElement('h2');
+    heading.className = 'chapter-title';
+    heading.tabIndex = -1;
+    heading.id = 'chapter-title';
+    if (accessiblePrefix) {
+      const hidden = document.createElement('span');
+      hidden.className = 'visually-hidden';
+      hidden.textContent = accessiblePrefix;
+      heading.appendChild(hidden);
+    }
+    heading.appendChild(document.createTextNode(visibleTitle));
+    row.append(num, heading);
+    return { row, heading };
+  }
+
+  function playEntrance() {
+    view.classList.remove('is-shown');
+    void view.offsetWidth;
+    view.classList.add('is-shown');
+  }
+
+  function focusHeading(heading, n) {
     if (!heading) return;
-    if (renderedOnce || currentChapter !== 1) {
+    if (renderedOnce || n !== 1) {
       view.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     }
     if (renderedOnce) heading.focus({ preventScroll: true });
   }
 
+  function announce(message) {
+    if (!renderedOnce) return;
+    announceEl.textContent = '';
+    announceEl.textContent = message;
+  }
+
   function renderMissing() {
     view.replaceChildren();
-    const wrap = document.createElement('div');
-    wrap.className = 'chapter-missing';
+    const sheet = document.createElement('div');
+    sheet.className = 'chapter-sheet chapter-missing';
     const heading = document.createElement('h2');
     heading.tabIndex = -1;
     heading.id = 'chapter-title';
     heading.textContent = 'This chapter is not in the book.';
-    const p = document.createElement('p');
     const link = document.createElement('a');
     link.className = 'btn secondary';
     link.href = '#chapter-1';
     link.textContent = 'Read Chapter 1';
-    p.appendChild(link);
-    wrap.append(heading, p);
-    view.appendChild(wrap);
+    sheet.append(heading, link, makeTopControl());
+    view.appendChild(sheet);
     document.title = 'The Saga · NIKO';
-    focusHeading(heading);
+    playEntrance();
+    focusHeading(heading, 0);
+    announce('This chapter is not in the book.');
     renderedOnce = true;
   }
 
   function renderReleased(chapter) {
     view.replaceChildren();
-    const kicker = kickerFor(chapter.number);
-    if (kicker) view.appendChild(kicker);
+    appendBanner(chapter.number);
+    const sheet = document.createElement('div');
+    sheet.className = 'chapter-sheet';
+    const { row, heading } = makeHeading(chapter.number, chapter.title, `Chapter ${chapter.number}: `);
+    sheet.appendChild(row);
 
-    const heading = document.createElement('h2');
-    heading.className = 'chapter-title';
-    heading.tabIndex = -1;
-    heading.id = 'chapter-title';
-    heading.textContent = `Chapter ${chapter.number} — ${chapter.title}`;
-    view.appendChild(heading);
     const topPager = makePager(chapter.number);
     topPager.classList.add('pager-top');
-    view.appendChild(topPager);
+    sheet.appendChild(topPager);
 
     const body = document.createElement('div');
     body.className = 'chapter-body';
     appendBody(body, chapter.body);
-    view.appendChild(body);
-    view.appendChild(makePager(chapter.number));
+    sheet.appendChild(body);
+
+    const end = document.createElement('div');
+    end.className = 'chapter-end';
+    end.setAttribute('aria-hidden', 'true');
+    sheet.appendChild(end);
+    sheet.appendChild(makePager(chapter.number));
+    sheet.appendChild(makeTopControl());
+    view.appendChild(sheet);
 
     document.title = `Chapter ${chapter.number} — ${chapter.title} · NIKO`;
-    focusHeading(heading);
+    playEntrance();
+    focusHeading(heading, chapter.number);
+    announce(`Chapter ${chapter.number}, ${chapter.title}`);
     renderedOnce = true;
   }
 
   function renderSealed(n) {
     view.replaceChildren();
-    const kicker = kickerFor(n);
-    if (kicker) view.appendChild(kicker);
-
+    appendBanner(n);
+    const sheet = document.createElement('div');
+    sheet.className = 'chapter-sheet';
     const panel = document.createElement('div');
     panel.className = 'sealed-panel';
+    const diamond = document.createElement('div');
+    diamond.className = 'sealed-diamond';
+    diamond.setAttribute('aria-hidden', 'true');
     const heading = document.createElement('h2');
     heading.tabIndex = -1;
     heading.id = 'chapter-title';
     heading.textContent = sealedLabel(n);
-    panel.appendChild(heading);
-    view.appendChild(panel);
-    view.appendChild(makePager(n));
+    panel.append(diamond, heading);
+    sheet.append(panel, makePager(n), makeTopControl());
+    view.appendChild(sheet);
 
     document.title = `Chapter ${n} — Sealed · NIKO`;
-    focusHeading(heading);
+    playEntrance();
+    focusHeading(heading, n);
+    announce(sealedLabel(n));
     renderedOnce = true;
   }
 
@@ -175,7 +231,10 @@
     document.querySelectorAll('.act-card').forEach((card) => {
       const start = Number(card.dataset.start);
       const end = Number(card.dataset.end);
-      card.classList.toggle('is-current', n >= start && n <= end);
+      const on = n >= start && n <= end;
+      card.classList.toggle('is-current', on);
+      if (on) card.setAttribute('aria-current', 'true');
+      else card.removeAttribute('aria-current');
     });
     if (!rail.open) return;
     const active = rail.querySelector('.chapter-link[aria-current="true"]');
@@ -189,6 +248,13 @@
     }
   }
 
+  function clearCurrent() {
+    document.querySelectorAll('.chapter-link[aria-current], .act-card[aria-current]').forEach((el) => {
+      el.removeAttribute('aria-current');
+      el.classList.remove('is-current');
+    });
+  }
+
   function showChapter(n) {
     currentChapter = n;
     const chapter = releasedChapter(n);
@@ -200,6 +266,7 @@
   function showFromHash() {
     const parsed = parseHash();
     if (parsed.type === 'missing') {
+      clearCurrent();
       renderMissing();
       return;
     }
@@ -243,9 +310,10 @@
     for (const act of acts) {
       const section = document.createElement('section');
       section.className = 'rail-act';
-      const heading = document.createElement('h3');
-      heading.textContent = `Act ${roman(act.number)} · ${act.title}`;
-      section.appendChild(heading);
+      const label = document.createElement('p');
+      label.className = 'rail-act-label';
+      label.textContent = `Act ${roman(act.number)} · ${act.title}`;
+      section.appendChild(label);
       addRange(act.chapterRange[0], act.chapterRange[1], section);
       list.appendChild(section);
     }
@@ -268,8 +336,9 @@
       for (let n = start; n <= end; n += 1) {
         if (releasedChapter(n)) open += 1;
       }
-      const card = document.createElement('article');
+      const card = document.createElement('a');
       card.className = 'act-card';
+      card.href = `#chapter-${start}`;
       card.dataset.start = String(start);
       card.dataset.end = String(end);
 
@@ -293,6 +362,24 @@
       card.append(kicker, heading, tagline, meta);
       grid.appendChild(card);
     }
+  }
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    document.querySelector('.saga-hero h1')?.focus({ preventScroll: true });
+  }
+
+  function makeTopControl() {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn secondary chapter-top';
+    button.textContent = 'Back to top';
+    button.addEventListener('click', scrollToTop);
+    return button;
+  }
+
+  function syncToTop() {
+    toTop.hidden = window.scrollY < 640;
   }
 
   function start(data) {
@@ -323,6 +410,7 @@
 
     const openCount = chapterByNumber.size;
     statusEl.textContent = `${openCount} of ${total} chapters released. The rest stay sealed until the Alpha says so.`;
+    progressBar.style.width = `${Math.max((openCount / total) * 100, 0)}%`;
     document.getElementById('chapter-summary').textContent = `Chapters · ${openCount} open`;
 
     buildActs();
@@ -344,16 +432,9 @@
       showFromHash();
     });
 
-    document.addEventListener('keydown', (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      const tag = document.activeElement?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-      const next = currentChapter + (event.key === 'ArrowRight' ? 1 : -1);
-      if (next < 1 || next > total) return;
-      event.preventDefault();
-      window.location.hash = `chapter-${next}`;
-    });
+    window.addEventListener('scroll', syncToTop, { passive: true });
+    syncToTop();
+    toTop.addEventListener('click', scrollToTop);
 
     if (!window.location.hash) history.replaceState(null, '', '#chapter-1');
     showFromHash();

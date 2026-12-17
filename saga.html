@@ -7,12 +7,19 @@
   <title>NIKO — The Saga</title>
   <meta name="description"
     content="NIKO: THE WOLF OF BASE — The Origin of Diamond Paws. Chapters release when the Alpha says so." />
-  <meta property="og:title" content="NIKO — The Saga" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="canonical" href="https://thewolfofbase.xyz/saga" />
+  <meta property="og:title" content="NIKO: THE WOLF OF BASE — The Origin of Diamond Paws" />
   <meta property="og:description"
     content="NIKO: THE WOLF OF BASE — The Origin of Diamond Paws. Chapters release when the Alpha says so." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thewolfofbase.xyz/saga" />
-  <meta property="og:image" content="/assets/niko-wolf.svg" />
+  <meta property="og:image" content="https://thewolfofbase.xyz/assets/niko-wolf.svg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="NIKO: THE WOLF OF BASE — The Origin of Diamond Paws" />
+  <meta name="twitter:description"
+    content="NIKO: THE WOLF OF BASE — The Origin of Diamond Paws. Chapters release when the Alpha says so." />
+  <meta name="twitter:image" content="https://thewolfofbase.xyz/assets/niko-wolf.svg" />
   <link rel="icon" type="image/svg+xml" href="/assets/niko-wolf.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +41,7 @@
         <img src="/assets/niko-wolf.svg" alt="NIKO logo" class="brand-logo" />
         <span class="brand-name">$NIKO</span>
       </div>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
         <span class="hamburger"></span>
       </button>
       <nav class="links">
@@ -54,10 +61,15 @@
   <main id="main-content" class="container saga">
     <header class="saga-hero">
       <p class="kicker">The Pack's origin</p>
-      <h1>NIKO: <span class="accent">THE WOLF OF BASE</span></h1>
+      <h1 tabindex="-1">NIKO: <span class="accent">THE WOLF OF BASE</span></h1>
       <p class="tagline">The Origin of Diamond Paws</p>
       <p id="saga-status" class="saga-status">Opening the book…</p>
+      <div class="book-progress" id="book-progress" aria-hidden="true">
+        <span id="book-progress-bar"></span>
+      </div>
     </header>
+
+    <p id="saga-announce" class="visually-hidden" aria-live="polite"></p>
 
     <noscript>
       <p class="callout">The saga needs JavaScript to open released chapters.</p>
@@ -70,7 +82,7 @@
         <summary id="chapter-summary">Chapters</summary>
         <div id="chapter-list"></div>
       </details>
-      <article id="chapter-view" class="chapter-view" aria-live="polite"></article>
+      <article id="chapter-view" class="chapter-view" aria-labelledby="chapter-title"></article>
     </div>
   </main>
 
@@ -83,6 +95,8 @@
       <div class="foot-right">© <span id="year"></span> NIKO — The Wolf of Base.</div>
     </div>
   </footer>
+
+  <button type="button" class="to-top btn secondary" id="to-top" hidden>Back to top</button>
 
   <script src="/script.js"></script>
   <script src="/saga.js"></script>

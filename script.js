@@ -235,6 +235,13 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     const isOpen = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(isOpen));
   });
+
+  nav.querySelectorAll('.links a').forEach((link) => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
 })();
 
 // --- Copy buttons (show toast)

@@ -131,6 +131,19 @@ body {
   color: #67e8f9;
 }
 
+.nav .links a[aria-current="page"] {
+  opacity: 1;
+  color: #67e8f9;
+  border-color: #67e8f9;
+}
+
+.nav .links a:focus-visible,
+.nav-toggle:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
 /* ===== BUTTONS ===== */
 .btn {
   display: inline-block;
@@ -575,6 +588,7 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 20px 0;
 }
 
@@ -834,13 +848,18 @@ code {
     display: flex;
   }
 
-  .links {
+  .foot-inner {
+    flex-wrap: wrap;
+  }
+
+  .nav .links {
     display: none;
     position: absolute;
     top: 64px;
     left: 0;
     right: 0;
     flex-direction: column;
+    align-items: stretch;
     background: #0b1020;
     border-bottom: 1px solid rgba(27, 35, 66, .6);
     padding: 16px 20px;
@@ -854,7 +873,7 @@ code {
     z-index: 30;
   }
 
-  .links a {
+  .nav .links a {
     margin: 0;
     padding: 8px 0;
   }
