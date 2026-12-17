@@ -1,0 +1,91 @@
+/* Oracle widget - self-contained styles. All selectors start with .oracle- so the host page is not affected. */
+.oracle-widget {
+  --oracle-bg: rgba(255, 255, 255, .03);
+  --oracle-border: rgba(43, 158, 255, .28);
+  --oracle-accent: #2b9eff;
+  --oracle-text: #e8eefc;
+  --oracle-muted: #9fb0d0;
+  --oracle-up: #3ddc97;
+  --oracle-down: #ff6b6b;
+  box-sizing: border-box;
+  max-width: 520px;
+  margin: 24px auto 0;
+  padding: 18px 20px;
+  text-align: left;
+  color: var(--oracle-text);
+  background: var(--oracle-bg);
+  border: 1px solid var(--oracle-border);
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .2);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.oracle-widget *, .oracle-widget *::before, .oracle-widget *::after { box-sizing: border-box; }
+.oracle-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.oracle-title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; font-weight: 700; letter-spacing: .04em; color: var(--oracle-accent); text-shadow: 0 0 8px rgba(43, 158, 255, .25); }
+.oracle-eye { width: 18px; height: 18px; flex: none; }
+.oracle-tag { font-size: 12px; color: var(--oracle-muted); border: 1px solid var(--oracle-border); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.oracle-sub { margin: 2px 0 12px; font-size: 13px; color: var(--oracle-muted); }
+.oracle-price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.oracle-price { font-size: 28px; font-weight: 700; }
+.oracle-change { font-size: 14px; font-weight: 600; color: var(--oracle-muted); }
+.oracle-change.is-up { color: var(--oracle-up); }
+.oracle-change.is-down { color: var(--oracle-down); }
+.oracle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.oracle-stat { padding: 10px 12px; border-radius: 10px; background: rgba(43, 158, 255, .06); border: 1px solid rgba(43, 158, 255, .12); }
+.oracle-stat dt { margin: 0 0 2px; font-size: 12px; color: var(--oracle-muted); }
+.oracle-stat dd { margin: 0; font-size: 16px; font-weight: 600; }
+.oracle-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 12px; font-size: 12px; color: var(--oracle-muted); }
+.oracle-foot a { color: var(--oracle-accent); text-decoration: none; }
+.oracle-foot a:hover { text-decoration: underline; }
+.oracle-status { margin: 0; }
+@media (max-width: 420px) {
+  .oracle-grid { grid-template-columns: 1fr; }
+  .oracle-price { font-size: 24px; }
+}
+
+/* ---- version 2: lookup bar, report buttons, reports ---- */
+.oracle-niko { padding-bottom: 4px; }
+.oracle-lookup { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(43, 158, 255, .18); }
+.oracle-label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--oracle-muted); }
+.oracle-form { display: flex; gap: 8px; }
+.oracle-input {
+  flex: 1 1 auto; min-width: 0; padding: 11px 12px; font-size: 16px; color: var(--oracle-text);
+  background: rgba(0, 0, 0, .25); border: 1px solid var(--oracle-border); border-radius: 10px; outline: none;
+}
+.oracle-input:focus { border-color: var(--oracle-accent); box-shadow: 0 0 0 3px rgba(43, 158, 255, .18); }
+.oracle-btn {
+  flex: none; padding: 11px 16px; font-size: 15px; font-weight: 600; color: #06101f; cursor: pointer;
+  background: var(--oracle-accent); border: 0; border-radius: 10px;
+}
+.oracle-btn:disabled { opacity: .6; cursor: default; }
+.oracle-msg { margin: 8px 0 0; font-size: 13px; color: var(--oracle-muted); }
+.oracle-picks { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.oracle-pick {
+  text-align: left; padding: 9px 11px; font-size: 13px; color: var(--oracle-text); cursor: pointer;
+  background: rgba(43, 158, 255, .08); border: 1px solid var(--oracle-border); border-radius: 10px;
+}
+.oracle-report-wrap { margin-top: 14px; }
+.oracle-tabs { display: flex; gap: 6px; }
+.oracle-tab {
+  flex: 1 1 0; padding: 10px 6px; font-size: 14px; font-weight: 600; color: var(--oracle-text); cursor: pointer;
+  background: rgba(43, 158, 255, .07); border: 1px solid var(--oracle-border); border-radius: 10px;
+}
+.oracle-tab.is-active { color: #06101f; background: var(--oracle-accent); border-color: var(--oracle-accent); }
+.oracle-report {
+  margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+  background: rgba(0, 0, 0, .18); border: 1px solid rgba(43, 158, 255, .14);
+}
+.oracle-rep-title { margin: 0 0 2px; font-size: 16px; color: var(--oracle-accent); }
+.oracle-rep-meta { margin: 0 0 8px; font-size: 12px; color: var(--oracle-muted); }
+.oracle-line { margin: 0 0 6px; font-size: 14.5px; overflow-wrap: anywhere; }
+.oracle-sec { margin: 12px 0 4px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--oracle-accent); }
+.oracle-phone { max-width: 100%; margin: 0; }
+@media (max-width: 420px) {
+  .oracle-widget { padding: 14px; }
+  .oracle-form { flex-wrap: nowrap; }
+}
+
+/* keep hidden parts hidden even when they use flex layout */
+.oracle-widget [hidden] { display: none !important; }

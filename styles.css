@@ -477,6 +477,86 @@ code {
   color: #67e8f9;
 }
 
+/* ===== ON-CHAIN SECURITY ===== */
+#security {
+  scroll-margin-top: 84px;
+}
+
+.security-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.security-grid .card:nth-child(-n+3) {
+  grid-column: 1 / -1;
+}
+
+.security .card {
+  text-align: left;
+}
+
+.security .card h3 {
+  margin: 0 0 8px;
+}
+
+.security .card p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.security-meta {
+  color: #9ab3ff;
+  font-size: 13px;
+}
+
+.security-addr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.security-addr code {
+  flex: 1 1 220px;
+  min-width: 0;
+  margin: 0;
+}
+
+.security-addr .copy {
+  margin-top: 0;
+  flex: none;
+}
+
+.security-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.security-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #1b2b63;
+  background: rgba(14, 23, 51, .8);
+  color: #cfe3ff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: border-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.security-links a:hover {
+  border-color: #2b9eff;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
 /* ===== LINKS SECTION ===== */
 .links-grid {
   display: grid;
@@ -487,8 +567,12 @@ code {
 /* ===== PROJECT CARDS ===== */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+.cta .btn:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .projectcard {
@@ -839,6 +923,8 @@ code {
   .five-grid { grid-template-columns: 1fr; }
   .five-grid > *,
   .five-grid > :nth-child(n + 4) { grid-column: auto; }
+  .security-grid { grid-template-columns: 1fr; }
+  .security-grid .card:nth-child(-n+3) { grid-column: auto; }
 }
 
 /* ===== HAMBURGER MENU ===== */
