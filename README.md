@@ -43,7 +43,7 @@ git push
 The leaderboard runs on Pages Functions in `functions/api/castle/` with a D1 database. To switch it on, once:
 
 1. Cloudflare dashboard → Storage & Databases → D1 → create a database, for example `niko-castle`.
-2. Workers & Pages → the niko-site project → Settings → Bindings → add a D1 database binding named `DB` that points to it.
+2. Workers & Pages → the `niko` project → Settings → Bindings → add a D1 database binding named `DB` that points to it. Add it for Production, and for Preview too if you want to test branches.
 3. Redeploy. Tables are created on first use. Until then the game works and just hides the leaderboard.
 
 The server only accepts a score that came from a run it started, that took long enough, and that falls inside what the game can produce for that wave. That stops casual faking, not a determined cheater, so check the top scores by hand before giving out prizes.
