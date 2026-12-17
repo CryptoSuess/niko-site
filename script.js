@@ -7,11 +7,11 @@ const CONTRACT = '0x422273666d77f504e30e2573c063c7c50cce8453';
 const URLS = {
   uniswap: `https://app.uniswap.org/swap?inputCurrency=ETH&outputCurrency=${CONTRACT}&chain=base`,
   dextools: 'https://www.dextools.io/app/token/noki',
-  dexscreener: 'https://dexscreener.com/base/0x422273666d77f504e30e2573c063c7c50cce8453',
-  gecko: 'https://www.geckoterminal.com/base/pools/0x422273666d77f504e30e2573c063c7c50cce8453',
+  dexscreener: `https://dexscreener.com/base/${CONTRACT}`,
+  gecko: `https://www.geckoterminal.com/base/tokens/${CONTRACT}`,
+  basescan: `https://basescan.org/token/${CONTRACT}`,
   coinbase: 'https://www.coinbase.com/price/base-niko-8453',
   basealpha: 'https://www.basealpha.fun',
-  forgeshield: 'https://forge-shield-main.vercel.app',
   orbitpulse: 'https://orbitpulse.social/',
   telegram: 'https://t.me/+2pnnko2IHooxMjcx',
   x: 'https://x.com/NikoToken',
@@ -25,18 +25,25 @@ const tradeLink = byId('tradeLink');
 const chartLink = byId('chartLink');
 const buyBtn = byId('buyBtn');
 
-if (tradeLink) tradeLink.href = URLS.uniswap;
-if (chartLink) chartLink.href = URLS.dextools;
-if (buyBtn) buyBtn.href = URLS.uniswap;
+function setExternal(el, href) {
+  if (!el) return;
+  el.href = href;
+  el.target = '_blank';
+  el.rel = 'noopener';
+}
+
+setExternal(tradeLink, URLS.uniswap);
+setExternal(chartLink, URLS.dextools);
+setExternal(buyBtn, URLS.uniswap);
 
 const tgLink = byId('tgLink');
 const xLink = byId('xLink');
 const dexsLink = byId('dexsLink');
 const dextLink = byId('dextLink');
 const geckoLink = byId('geckoLink');
+const basescanLink = byId('basescanLink');
 const uncxLink = byId('uncxLink');
 const baseAlphaLink = byId('baseAlphaLink');
-const forgeShieldLink = byId('forgeShieldLink');
 const orbitPulseLink = byId('orbitPulseLink');
 const coinbaseLink = byId('coinbaseLink');
 const tgCta = byId('tgCta');
@@ -46,9 +53,9 @@ if (xLink) { xLink.href = URLS.x; xLink.target = '_blank'; xLink.rel = 'noopener
 if (dexsLink) { dexsLink.href = URLS.dexscreener; dexsLink.target = '_blank'; dexsLink.rel = 'noopener'; }
 if (dextLink) { dextLink.href = URLS.dextools; dextLink.target = '_blank'; dextLink.rel = 'noopener'; }
 if (geckoLink) { geckoLink.href = URLS.gecko; geckoLink.target = '_blank'; geckoLink.rel = 'noopener'; }
+if (basescanLink) { basescanLink.href = URLS.basescan; basescanLink.target = '_blank'; basescanLink.rel = 'noopener'; }
 if (uncxLink) { uncxLink.href = URLS.uncx; uncxLink.target = '_blank'; uncxLink.rel = 'noopener'; }
 if (baseAlphaLink) { baseAlphaLink.href = URLS.basealpha; baseAlphaLink.target = '_blank'; baseAlphaLink.rel = 'noopener'; }
-if (forgeShieldLink) { forgeShieldLink.href = URLS.forgeshield; forgeShieldLink.target = '_blank'; forgeShieldLink.rel = 'noopener'; }
 if (orbitPulseLink) { orbitPulseLink.href = URLS.orbitpulse; orbitPulseLink.target = '_blank'; orbitPulseLink.rel = 'noopener'; }
 if (coinbaseLink) { coinbaseLink.href = URLS.coinbase; coinbaseLink.target = '_blank'; coinbaseLink.rel = 'noopener'; }
 
@@ -75,6 +82,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 (function initStarfield() {
   const canvas = byId('starCanvas');
   if (!canvas) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ctx = canvas.getContext('2d');
   let w, h, stars = [];
   const STAR_COUNT = 120;
@@ -129,12 +137,14 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 
     // Draw stars with twinkle
     for (const s of stars) {
-      const flicker = Math.sin(time * s.twinkleSpeed * 60 + s.twinkleOffset) * 0.3 + 0.7;
+      const flicker = reduceMotion ? 1 : Math.sin(time * s.twinkleSpeed * 60 + s.twinkleOffset) * 0.3 + 0.7;
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(200, 220, 255, ${s.alpha * flicker})`;
       ctx.fill();
     }
+
+    if (reduceMotion) return;
 
     // Shooting stars
     if (Math.random() < SHOOTING_STAR_CHANCE) spawnShootingStar();
@@ -194,7 +204,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 // ===== PARALLAX ORBS ON SCROLL =====
 (function initParallax() {
   const orbs = document.querySelectorAll('.parallax-bg .orb');
-  if (!orbs.length) return;
+  if (!orbs.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   let ticking = false;
   window.addEventListener('scroll', () => {
@@ -229,11 +239,19 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 (function initHamburger() {
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.nav');
-  if (!toggle || !nav) return;
+  if (!toggle || !nav || toggle.dataset.bound === '1') return;
+  toggle.dataset.bound = '1';
 
   toggle.addEventListener('click', () => {
     const isOpen = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  nav.querySelectorAll('.links a').forEach((link) => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
   });
 })();
 
@@ -254,6 +272,7 @@ document.querySelectorAll('.copy[data-copy]').forEach(btn => {
   btn.addEventListener('click', async () => {
     try {
       const target = btn.getAttribute('data-copy');
+      if (!target || (target[0] !== '#' && target[0] !== '.')) return;
       const el = document.querySelector(target);
       if (!el) return;
       await navigator.clipboard.writeText(el.textContent.trim());
@@ -265,7 +284,7 @@ document.querySelectorAll('.copy[data-copy]').forEach(btn => {
 });
 
 // --- Floating CTA (mobile). The saga reader has its own chapter pager.
-if (!document.body.classList.contains('saga-page')) {
+if (!document.body.classList.contains('saga-page') && !document.body.classList.contains('paper-page')) {
   (function mountFloatCTA() {
     const cta = document.createElement('a');
     cta.className = 'float-cta';
@@ -277,7 +296,7 @@ if (!document.body.classList.contains('saga-page')) {
 
 // --- Keyboard shortcuts: W = Wolf Paper, B = Buy, C = Chart
 document.addEventListener('keydown', (e) => {
-  if (document.body.classList.contains('saga-page')) return;
+  if (document.body.classList.contains('saga-page') || document.body.classList.contains('paper-page')) return;
   if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
   const k = e.key.toLowerCase();
   if (k === 'w') window.location.href = URLS.wolfpaper;
@@ -288,11 +307,12 @@ document.addEventListener('keydown', (e) => {
 // --- Supply counter animation
 (function animateSupplyWhenVisible() {
   const supplyCard = Array.from(document.querySelectorAll('#token .card'))
-    .find(c => /Supply After Burns/i.test(c.textContent));
+    .find(c => /Total Supply/i.test(c.textContent));
   if (!supplyCard) return;
   const p = supplyCard.querySelector('p');
   if (!p) return;
   const finalText = p.textContent.trim();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const numMatch = finalText.replace(/[^0-9]/g, '');
   const finalNum = parseInt(numMatch || '0', 10);
 

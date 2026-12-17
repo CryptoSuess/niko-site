@@ -7,15 +7,22 @@
   <title>NIKO — The Wolf of Base</title>
   <meta name="description"
     content="NIKO — The Wolf of Base. Loyalty Is Our Value. The first Guardian of DeFi on Base." />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="canonical" href="https://thewolfofbase.xyz/" />
   <meta property="og:title" content="NIKO — The Wolf of Base" />
   <meta property="og:description" content="Loyalty Is Our Value. The first Guardian of DeFi on Base." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/niko-wolf.svg" />
-  <link rel="icon" type="image/svg+xml" href="assets/niko-wolf.svg" />
+  <meta property="og:url" content="https://thewolfofbase.xyz/" />
+  <meta property="og:image" content="https://thewolfofbase.xyz/assets/niko-wolf.svg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="NIKO — The Wolf of Base" />
+  <meta name="twitter:description" content="Loyalty Is Our Value. The first Guardian of DeFi on Base." />
+  <meta name="twitter:image" content="https://thewolfofbase.xyz/assets/niko-wolf.svg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/niko-wolf.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="oracle/oracle-widget.css">
   <script src="oracle/oracle-widget.js" defer></script>
 </head>
@@ -32,10 +39,10 @@
   <header class="nav">
     <div class="container nav-inner">
       <div class="brand">
-        <img src="assets/niko-wolf.svg" alt="NIKO logo" class="brand-logo" />
+        <img src="/assets/niko-wolf.svg" alt="NIKO logo" class="brand-logo" width="36" height="36" />
         <span class="brand-name">$NIKO</span>
       </div>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
         <span class="hamburger"></span>
       </button>
       <nav class="links">
@@ -47,7 +54,7 @@
         <a href="/wolfpaper.html" class="btn secondary">📜 Wolf Paper</a>
         <a href="/saga.html" class="btn secondary">📖 The Saga</a>
         <a href="/play/" class="btn secondary">🎮 Play</a>
-        <a class="btn buy" id="buyBtn" href="#">Buy</a>
+        <a class="btn buy" id="buyBtn" href="https://app.uniswap.org/swap?inputCurrency=ETH&outputCurrency=0x422273666d77f504e30e2573c063c7c50cce8453&chain=base" target="_blank" rel="noopener">Buy</a>
       </nav>
     </div>
   </header>
@@ -59,8 +66,8 @@
       <p class="lead">Loyalty Is Our Value. Born on Base, destined to guard all blockchains. The first Guardian of DeFi
         protecting the entire ecosystem with strength, trust, and unity.</p>
       <div class="cta">
-        <a class="btn primary" id="tradeLink" href="#">Trade on Uniswap</a>
-        <a class="btn secondary" id="chartLink" href="#">Open DEXTools</a>
+        <a class="btn primary" id="tradeLink" href="https://app.uniswap.org/swap?inputCurrency=ETH&outputCurrency=0x422273666d77f504e30e2573c063c7c50cce8453&chain=base" target="_blank" rel="noopener">Trade on Uniswap</a>
+        <a class="btn secondary" id="chartLink" href="https://www.dextools.io/app/token/noki" target="_blank" rel="noopener">Open DEXTools</a>
         <a class="btn secondary" href="/wolfpaper.html">Read the Wolf Paper</a>
         <a class="btn secondary" href="/saga.html">Read the Saga</a>
         <a class="btn secondary" href="/play/">Play Castle Guardian</a>
@@ -73,7 +80,7 @@
       </div>
     </div>
     <div class="hero-art">
-      <img src="assets/coin.png" alt="NIKO coin" class="coin" />
+      <img src="/assets/coin.png" alt="NIKO coin" class="coin" width="1024" height="1024" decoding="async" />
     </div>
   </section>
 
@@ -101,14 +108,14 @@
       <span class="pill">📈 Live on Uniswap</span>
       <span class="pill">🦎 Listed on GeckoTerminal</span>
       <span class="pill">💰 Listed on Coinbase</span>
-      <span class="pill">🛡️ Forge & Shield Coming Soon! Test Net Preview</span>
+      <span class="pill">🛡️ Forge &amp; Shield coming soon. Testnet preview</span>
       <span class="pill">🌕 Pack is 46+ strong</span>
     </div>
     <p class="reveal">The crypto space doesn't need more gamblers. It needs <strong>Guardians</strong>.</p>
     <p class="reveal">Every bull run has its legendary stories…<br />
       Every legendary story has its <strong>Guardian</strong>…<br />
       Every Guardian has its <strong>Pack</strong>…</p>
-    <p class="reveal"><a id="tgCta" class="btn primary" href="#" target="_blank" rel="noopener">Join the pack on Telegram</a></p>
+      <p class="reveal"><a id="tgCta" class="btn primary" href="https://t.me/+2pnnko2IHooxMjcx" target="_blank" rel="noopener">Join the pack on Telegram</a></p>
   </section>
 
   <div class="glow-divider"></div>
@@ -123,7 +130,7 @@
       <div class="card">
         <h3>Contract</h3>
         <code id="contractDisplay">0x422273666d77f504e30e2573c063c7c50cce8453</code>
-        <button class="copy" data-copy="#contractDisplay">Copy</button>
+        <button class="copy" type="button" data-copy="#contractDisplay" aria-label="Copy contract address">Copy</button>
       </div>
       <div class="card">
         <h3>Chain</h3>
@@ -140,7 +147,9 @@
       </div>
     </div>
     <div id="oracle-widget" data-oracle-fallback="oracle/oracle-snapshot.json"></div>
-    <div class="notice reveal">* Always verify the contract address in our official channels before trading.</div>
+    <p class="notice reveal">Always verify this address in our official channels before trading.
+      <a href="https://basescan.org/token/0x422273666d77f504e30e2573c063c7c50cce8453" target="_blank" rel="noopener">View on BaseScan</a>.
+    </p>
   </section>
 
   <div class="glow-divider"></div>
@@ -211,7 +220,7 @@
   <section id="economics" class="section container" style="position:relative;">
     <h2 class="reveal">Pack Economics 🐺</h2>
     <p class="reveal">NIKO is designed around long-term loyalty, transparency, and ecosystem-driven growth.</p>
-    <div class="grid reveal-stagger reveal">
+    <div class="grid five-grid reveal-stagger reveal">
       <div class="card"><h3>🔥 Future Ecosystem Burns</h3><p>Strategic burns tied to milestones and Wolf Forge mechanics.</p></div>
       <div class="card"><h3>🛡 Diamond Paws Locking</h3><p>Rewarding long-term holders who lock with the Pack.</p></div>
       <div class="card"><h3>🐺 Pack Rank Progression</h3><p>Earn your stripes through loyalty and participation.</p></div>
@@ -225,7 +234,7 @@
   <!-- TRANSPARENCY -->
   <section id="transparency" class="section container">
     <h2 class="reveal">Transparency 🔍</h2>
-    <div class="grid reveal-stagger reveal">
+    <div class="grid five-grid reveal-stagger reveal">
       <div class="card"><h3>🔒 100M Dev Locked</h3><p>Long-term commitment to the Pack.</p></div>
       <div class="card"><h3>📜 Public Contract</h3><p>Fully verified and visible on-chain.</p></div>
       <div class="card"><h3>🐺 Community Driven</h3><p>The Pack decides. The Wolf listens.</p></div>
@@ -237,16 +246,17 @@
   <div class="glow-divider"></div>
 
   <!-- LINKS -->
-  <section id="links" class="section container links">
+  <section id="links" class="section container">
     <h2 class="reveal">Official Links</h2>
     <div class="grid links-grid reveal-stagger reveal">
-      <a class="linkcard" id="tgLink" href="#" target="_blank" rel="noopener">Telegram</a>
-      <a class="linkcard" id="xLink" href="#" target="_blank" rel="noopener">X</a>
-      <a class="linkcard" id="dexsLink" href="#" target="_blank" rel="noopener">DexScreener</a>
-      <a class="linkcard" id="dextLink" href="#" target="_blank" rel="noopener">DEXTools</a>
-      <a class="linkcard" id="geckoLink" href="#" target="_blank" rel="noopener">GeckoTerminal</a>
-      <a class="linkcard" id="uncxLink" href="#" target="_blank" rel="noopener">UNCX Lock</a>
-      <a class="linkcard" id="coinbaseLink" href="#" target="_blank" rel="noopener">Coinbase</a>
+      <a class="linkcard" id="tgLink" href="https://t.me/+2pnnko2IHooxMjcx" target="_blank" rel="noopener">Telegram</a>
+      <a class="linkcard" id="xLink" href="https://x.com/NikoToken" target="_blank" rel="noopener">X</a>
+      <a class="linkcard" id="dexsLink" href="https://dexscreener.com/base/0x422273666d77f504e30e2573c063c7c50cce8453" target="_blank" rel="noopener">DexScreener</a>
+      <a class="linkcard" id="dextLink" href="https://www.dextools.io/app/token/noki" target="_blank" rel="noopener">DEXTools</a>
+      <a class="linkcard" id="geckoLink" href="https://www.geckoterminal.com/base/tokens/0x422273666d77f504e30e2573c063c7c50cce8453" target="_blank" rel="noopener">GeckoTerminal</a>
+      <a class="linkcard" id="basescanLink" href="https://basescan.org/token/0x422273666d77f504e30e2573c063c7c50cce8453" target="_blank" rel="noopener">BaseScan</a>
+      <a class="linkcard" id="uncxLink" href="https://app.uncx.network/lockers/token/chain/8453/address/0x422273666d77f504e30e2573c063c7c50cce8453" target="_blank" rel="noopener">UNCX Lock</a>
+      <a class="linkcard" id="coinbaseLink" href="https://www.coinbase.com/price/base-niko-8453" target="_blank" rel="noopener">Coinbase</a>
     </div>
   </section>
 
@@ -261,15 +271,16 @@
         <h3>Castle Guardian</h3>
         <p>Defend three castles as NIKO and climb the leaderboard</p>
       </a>
-      <a class="projectcard" id="baseAlphaLink" href="#" target="_blank" rel="noopener">
+      <a class="projectcard" id="baseAlphaLink" href="https://www.basealpha.fun" target="_blank" rel="noopener">
         <h3>BaseAlpha</h3>
         <p>Meme token launcher on Base</p>
       </a>
-      <a class="projectcard" id="forgeShieldLink" href="#" target="_blank" rel="noopener">
-        <h3>Forge & Shield</h3>
+      <div class="projectcard is-static">
+        <h3>Forge &amp; Shield</h3>
         <p>NFT collection for the Pack</p>
-      </a>
-      <a class="projectcard" id="orbitPulseLink" href="#" target="_blank" rel="noopener">
+        <span class="soon-badge">Coming soon</span>
+      </div>
+      <a class="projectcard" id="orbitPulseLink" href="https://orbitpulse.social/" target="_blank" rel="noopener">
         <h3>OrbitPulse <span class="soon-badge">Coming Soon</span></h3>
         <p>The Pack's social hub</p>
       </a>
@@ -280,14 +291,14 @@
   <footer class="footer">
     <div class="container foot-inner">
       <div class="brand">
-        <img src="assets/niko-wolf.svg" class="brand-logo small" alt="NIKO logo small" />
+        <img src="/assets/niko-wolf.svg" class="brand-logo small" alt="" width="28" height="28" />
         <span class="brand-name">$NIKO</span>
       </div>
       <div class="foot-right">© <span id="year"></span> NIKO — The Wolf of Base.</div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="/script.js"></script>
 </body>
 
 </html>
