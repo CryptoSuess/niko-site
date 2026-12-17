@@ -10,10 +10,13 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let total = 0;
+  let releasedThrough = 0;
   let acts = [];
   let chapterByNumber = new Map();
   let currentChapter = 1;
   let renderedOnce = false;
+  let codexCategory = 'all';
+  let codexEntries = [];
 
   function roman(n) {
     return ROMAN[n] || String(n);
@@ -187,6 +190,7 @@
     end.className = 'chapter-end';
     end.setAttribute('aria-hidden', 'true');
     sheet.appendChild(end);
+    if (chapter.number === releasedThrough) appendDropAlert(sheet);
     sheet.appendChild(makePager(chapter.number));
     sheet.appendChild(makeTopControl());
     view.appendChild(sheet);
@@ -213,7 +217,9 @@
     heading.id = 'chapter-title';
     heading.textContent = sealedLabel(n);
     panel.append(diamond, heading);
-    sheet.append(panel, makePager(n), makeTopControl());
+    sheet.appendChild(panel);
+    appendDropAlert(sheet);
+    sheet.append(makePager(n), makeTopControl());
     view.appendChild(sheet);
 
     document.title = `Chapter ${n} — Sealed · NIKO`;
@@ -382,6 +388,149 @@
     toTop.hidden = window.scrollY < 640;
   }
 
+  function appendDropAlert(parent) {
+    if (!Number.isInteger(releasedThrough) || !Number.isInteger(total) || releasedThrough >= total) return;
+    const template = document.getElementById('drop-alert-template');
+    if (!template || !template.content) return;
+    const alert = template.content.cloneNode(true);
+    const slot = alert.querySelector('[data-next-chapter]');
+    if (slot) slot.textContent = String(releasedThrough + 1);
+    parent.appendChild(alert);
+  }
+
+  // Lore Codex entries live in chapters/codex.json.
+  // When a future chapter is released, add unlocked entries only from that
+  // chapter's text in chapters/released.json: set sealed to false and
+  // unlockChapter to that chapter number. Keep sealed placeholders generic
+  // (sealed, unlockChapter, category "Classified", and a teaser) until a
+  // real entry replaces them. This page hides a sealed card once
+  // releasedThrough reaches its unlockChapter, and it never treats an
+  // entry as unlocked when unlockChapter is still ahead of the book.
+  function isUnlockedEntry(entry, through) {
+    return Boolean(entry)
+      && entry.sealed === false
+      && Number.isInteger(entry.unlockChapter)
+      && entry.unlockChapter >= 1
+      && entry.unlockChapter <= through
+      && typeof entry.title === 'string'
+      && entry.title.trim() !== ''
+      && typeof entry.summary === 'string'
+      && entry.summary.trim() !== ''
+      && ['Characters', 'Factions', 'Locations', 'Artifacts'].includes(entry.category);
+  }
+
+  function isSealedCard(entry, through) {
+    return Boolean(entry)
+      && entry.sealed === true
+      && Number.isInteger(entry.unlockChapter)
+      && entry.unlockChapter > through
+      && entry.category === 'Classified'
+      && typeof entry.teaser === 'string'
+      && entry.teaser.trim() !== '';
+  }
+
+  function renderCodex() {
+    const progress = document.getElementById('codex-progress');
+    const grid = document.getElementById('codex-grid');
+    if (!progress || !grid) return;
+
+    const unlocked = codexEntries.filter((entry) => isUnlockedEntry(entry, releasedThrough));
+    const sealed = codexEntries.filter((entry) => isSealedCard(entry, releasedThrough));
+    progress.textContent = sealed.length
+      ? `${unlocked.length} Unlocked · More Sealed`
+      : `${unlocked.length} Unlocked`;
+
+    const visible = codexCategory === 'all'
+      ? unlocked.concat(sealed)
+      : unlocked.filter((entry) => entry.category === codexCategory);
+
+    grid.replaceChildren();
+    if (!visible.length) {
+      const empty = document.createElement('p');
+      empty.className = 'codex-empty';
+      empty.textContent = 'Nothing in this category is unlocked yet.';
+      grid.appendChild(empty);
+      return;
+    }
+
+    visible.forEach((entry) => {
+      const card = document.createElement('article');
+      const kicker = document.createElement('p');
+      kicker.className = 'codex-kicker';
+      const heading = document.createElement('h3');
+      const body = document.createElement('p');
+      if (entry.sealed === true) {
+        card.className = 'codex-card is-sealed';
+        kicker.textContent = 'Classified';
+        heading.textContent = 'Sealed';
+        body.textContent = entry.teaser;
+      } else {
+        card.className = 'codex-card';
+        kicker.textContent = `${entry.category} · Chapter ${entry.unlockChapter}`;
+        heading.textContent = entry.title;
+        body.textContent = entry.summary;
+      }
+      card.append(kicker, heading, body);
+      grid.appendChild(card);
+    });
+  }
+
+  function selectCodexTab(tab) {
+    codexCategory = tab.dataset.category || 'all';
+    const tabs = document.querySelectorAll('.codex-tabs [role="tab"]');
+    tabs.forEach((item) => {
+      const selected = item === tab;
+      item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
+    });
+    const panel = document.getElementById('codex-panel');
+    if (panel) panel.setAttribute('aria-labelledby', tab.id);
+    renderCodex();
+  }
+
+  function bindCodexTabs() {
+    const tablist = document.querySelector('.codex-tabs');
+    if (!tablist || tablist.dataset.bound === '1') return;
+    tablist.dataset.bound = '1';
+    const tabs = () => Array.from(tablist.querySelectorAll('[role="tab"]'));
+    tablist.addEventListener('click', (event) => {
+      const tab = event.target.closest('[role="tab"]');
+      if (tab) selectCodexTab(tab);
+    });
+    tablist.addEventListener('keydown', (event) => {
+      const items = tabs();
+      const index = items.indexOf(document.activeElement);
+      if (index < 0) return;
+      let next = null;
+      if (event.key === 'ArrowRight') next = items[(index + 1) % items.length];
+      else if (event.key === 'ArrowLeft') next = items[(index - 1 + items.length) % items.length];
+      else if (event.key === 'Home') next = items[0];
+      else if (event.key === 'End') next = items[items.length - 1];
+      else return;
+      event.preventDefault();
+      selectCodexTab(next);
+      next.focus();
+    });
+  }
+
+  function loadCodex(through) {
+    const progress = document.getElementById('codex-progress');
+    fetch('/chapters/codex.json')
+      .then((response) => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.json();
+      })
+      .then((codex) => {
+        codexEntries = Array.isArray(codex.entries) ? codex.entries : [];
+        releasedThrough = through;
+        bindCodexTabs();
+        renderCodex();
+      })
+      .catch(() => {
+        if (progress) progress.textContent = 'The Codex could not be opened.';
+      });
+  }
+
   function start(data) {
     if (!data?.meta || !Number.isInteger(data.meta.totalChapters) || data.meta.totalChapters < 1
       || !Number.isInteger(data.releasedThrough) || !Array.isArray(data.chapters)) {
@@ -389,6 +538,7 @@
     }
 
     total = data.meta.totalChapters;
+    releasedThrough = data.releasedThrough;
     acts = (Array.isArray(data.acts) ? data.acts : []).filter((act) =>
       act
       && Number.isInteger(act.number)
@@ -438,6 +588,7 @@
 
     if (!window.location.hash) history.replaceState(null, '', '#chapter-1');
     showFromHash();
+    loadCodex(data.releasedThrough);
   }
 
   fetch('/chapters/released.json')
@@ -448,5 +599,7 @@
     .then(start)
     .catch(() => {
       statusEl.textContent = 'The saga could not be opened. Refresh the page in a moment.';
+      const progress = document.getElementById('codex-progress');
+      if (progress) progress.textContent = 'The Codex stays shut until the book opens.';
     });
 })();

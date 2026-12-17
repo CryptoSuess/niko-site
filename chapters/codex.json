@@ -1,0 +1,80 @@
+{
+  "entries": [
+    {
+      "id": "niko",
+      "sealed": false,
+      "unlockChapter": 1,
+      "category": "Characters",
+      "title": "NIKO",
+      "summary": "The wolf who woke inside Base. Not a bot, not a whale, and not a dev hiding behind a burner. Black fur like midnight on-chain, white paws, a white chest, a black nose that could smell a rug before the chart showed weakness, and a tail tipped with blue flame. He did not know his name yet. His eyes opened with the cold blue fire of Base, answering holders who had been lied to, builders who kept building after nobody clapped, and traders who wanted something real. A dead Telegram chat flickered back to life. Someone said it sounded like a wolf. The silence broke, and NIKO took his first breath."
+    },
+    {
+      "id": "those-who-stayed-awake",
+      "sealed": false,
+      "unlockChapter": 1,
+      "category": "Characters",
+      "title": "Those Who Stayed Awake",
+      "summary": "Builders, degens, artists, gamblers, believers, and broken holders. They wandered the endless digital wilds with tired eyes and heavy bags. Some came chasing dreams, some chasing freedom, and some because they had nowhere else to go. They stayed awake while the rest of the world slept, watching candles flicker across black screens like campfires in a storm. They already spoke the language of the trenches: GM meant you were still alive, Based meant you still believed, Send it meant hope, Rug meant betrayal, and diamond hands meant pain with purpose."
+    },
+    {
+      "id": "the-rugs",
+      "sealed": false,
+      "unlockChapter": 1,
+      "category": "Factions",
+      "title": "The Rugs",
+      "summary": "In those days many believed every meme was doomed to die. The rugs had grown bold. They wore friendly faces, spoke in big promises, and said community first while counting exits in the shadows. They posted rockets while draining pools, and called everyone family until family became liquidity. The trenches learned the same test after them: the first red candle, the first whale sell, the first rumor, the first missing dev, the first locked chat, and then the first silence. People grew suspicious, harder, colder, faster to leave, and slower to believe. Trust became rarer than profit."
+    },
+    {
+      "id": "the-trenches",
+      "sealed": false,
+      "unlockChapter": 1,
+      "category": "Locations",
+      "title": "The Trenches",
+      "summary": "Not peace, and not safety. Silence. The kind that settles over empty wallets after the candles go red, hangs in Telegram rooms after the last believer stops typing, and follows a rug pull when the chart is dead, the dev is gone, and the only thing left is a contract address nobody wants to look at. Across the endless digital wilds, chains stretched like glowing rivers through the dark. The trenches had seen too much of that silence. Every day new tokens appeared like sparks. Most vanished. Names, promises, and roadmaps came and went."
+    },
+    {
+      "id": "the-three-marks",
+      "sealed": false,
+      "unlockChapter": 1,
+      "category": "Artifacts",
+      "title": "The Three Marks",
+      "summary": "On the wolf's forehead were three blue marks. The first chapter names them as the marks that would become legend: Ethereum, Base, and Loyalty."
+    },
+    {
+      "id": "diamond-paws",
+      "sealed": false,
+      "unlockChapter": 1,
+      "category": "Artifacts",
+      "title": "Diamond Paws",
+      "summary": "The trenches already knew diamond hands as pain with purpose. Diamond Paws was different. Before NIKO, few understood what Diamond Paws meant."
+    },
+    {
+      "id": "sealed-chapter-2",
+      "sealed": true,
+      "unlockChapter": 2,
+      "category": "Classified",
+      "teaser": "Unlocks when the Alpha drops Chapter 2."
+    },
+    {
+      "id": "sealed-chapter-5",
+      "sealed": true,
+      "unlockChapter": 5,
+      "category": "Classified",
+      "teaser": "Unlocks when the Alpha drops Chapter 5."
+    },
+    {
+      "id": "sealed-chapter-10",
+      "sealed": true,
+      "unlockChapter": 10,
+      "category": "Classified",
+      "teaser": "Unlocks when the Alpha drops Chapter 10."
+    },
+    {
+      "id": "sealed-act-2",
+      "sealed": true,
+      "unlockChapter": 11,
+      "category": "Classified",
+      "teaser": "Unlocks when the Alpha drops Act II."
+    }
+  ]
+}

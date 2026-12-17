@@ -51,6 +51,7 @@
         <a href="/#projects">Projects</a>
         <a href="/wolfpaper.html" class="btn secondary">📜 Wolf Paper</a>
         <a href="/saga.html" class="btn secondary" aria-current="page">📖 The Saga</a>
+        <a href="/kit.html" class="btn secondary">🎨 Kit</a>
         <a class="btn buy"
           href="https://app.uniswap.org/swap?inputCurrency=ETH&outputCurrency=0x422273666d77f504e30e2573c063c7c50cce8453&chain=base"
           target="_blank" rel="noopener">Buy</a>
@@ -64,6 +65,7 @@
       <h1 tabindex="-1">NIKO: <span class="accent">THE WOLF OF BASE</span></h1>
       <p class="tagline">The Origin of Diamond Paws</p>
       <p id="saga-status" class="saga-status">Opening the book…</p>
+      <p class="saga-codex-jump"><a href="#codex">Open the Lore Codex</a></p>
       <div class="book-progress" id="book-progress" aria-hidden="true">
         <span id="book-progress-bar"></span>
       </div>
@@ -84,7 +86,36 @@
       </details>
       <article id="chapter-view" class="chapter-view" aria-labelledby="chapter-title"></article>
     </div>
+
+    <section id="codex" class="codex" aria-labelledby="codex-heading">
+      <div class="codex-head">
+        <h2 id="codex-heading">Lore Codex</h2>
+        <p id="codex-progress" class="codex-progress">Opening the Codex…</p>
+      </div>
+      <p class="codex-note">Entries open when their chapter does. Anything still ahead of the Alpha stays sealed.</p>
+      <div class="codex-tabs" role="tablist" aria-label="Codex categories">
+        <button type="button" role="tab" id="codex-tab-all" aria-controls="codex-panel" aria-selected="true" tabindex="0" data-category="all">All</button>
+        <button type="button" role="tab" id="codex-tab-characters" aria-controls="codex-panel" aria-selected="false" tabindex="-1" data-category="Characters">Characters</button>
+        <button type="button" role="tab" id="codex-tab-factions" aria-controls="codex-panel" aria-selected="false" tabindex="-1" data-category="Factions">Factions</button>
+        <button type="button" role="tab" id="codex-tab-locations" aria-controls="codex-panel" aria-selected="false" tabindex="-1" data-category="Locations">Locations</button>
+        <button type="button" role="tab" id="codex-tab-artifacts" aria-controls="codex-panel" aria-selected="false" tabindex="-1" data-category="Artifacts">Artifacts</button>
+      </div>
+      <div id="codex-panel" role="tabpanel" aria-labelledby="codex-tab-all">
+        <div id="codex-grid" class="codex-grid"></div>
+      </div>
+    </section>
   </main>
+
+  <template id="drop-alert-template">
+    <aside class="drop-alert" aria-label="Next chapter alert">
+      <p class="drop-alert-title">Want the alert when Chapter <span data-next-chapter>2</span> drops?</p>
+      <p class="drop-alert-copy">The Alpha posts the next chapter on the official channels.</p>
+      <div class="drop-alert-actions">
+        <a class="btn primary" href="https://x.com/NikoToken" target="_blank" rel="noopener noreferrer">Follow on X</a>
+        <a class="btn secondary" href="https://t.me/NikoTokenOfficial" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </aside>
+  </template>
 
   <footer class="footer">
     <div class="container foot-inner">
