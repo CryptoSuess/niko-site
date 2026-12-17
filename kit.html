@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NIKO — Meme &amp; PFP Kit</title>
+  <meta name="description"
+    content="Frame a Wolf Pack PFP, download NIKO banners and mascot art, and make a meme. Everything stays in your browser." />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="canonical" href="https://thewolfofbase.xyz/kit" />
+  <meta property="og:title" content="NIKO — Meme &amp; PFP Kit" />
+  <meta property="og:description"
+    content="Frame a Wolf Pack PFP, download NIKO banners and mascot art, and make a meme. Everything stays in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thewolfofbase.xyz/kit" />
+  <meta property="og:image" content="https://thewolfofbase.xyz/assets/niko-wolf.svg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="NIKO — Meme &amp; PFP Kit" />
+  <meta name="twitter:description"
+    content="Frame a Wolf Pack PFP, download NIKO banners and mascot art, and make a meme. Everything stays in your browser." />
+  <meta name="twitter:image" content="https://thewolfofbase.xyz/assets/niko-wolf.svg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/niko-wolf.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/kit.css" />
+</head>
+
+<body class="kit-page">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <div class="starfield" aria-hidden="true">
+    <canvas id="starCanvas"></canvas>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <img src="/assets/niko-wolf.svg" alt="NIKO logo" class="brand-logo" width="36" height="36" />
+        <span class="brand-name">$NIKO</span>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="links">
+        <a href="/#about">About</a>
+        <a href="/#token">Token</a>
+        <a href="/#links">Links</a>
+        <a href="/#projects">Projects</a>
+        <a href="/wolfpaper.html" class="btn secondary">📜 Wolf Paper</a>
+        <a href="/saga.html" class="btn secondary">📖 The Saga</a>
+        <a href="/kit.html" class="btn secondary" aria-current="page">🎨 Kit</a>
+        <a class="btn buy"
+          href="https://app.uniswap.org/swap?inputCurrency=ETH&outputCurrency=0x422273666d77f504e30e2573c063c7c50cce8453&chain=base"
+          target="_blank" rel="noopener">Buy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <header class="kit-hero container">
+      <p class="kicker">Community kit</p>
+      <h1>Meme &amp; <span class="accent">PFP Kit</span></h1>
+      <p class="lead">Frame any avatar with the Wolf Pack, then take the banners, the mascot, and a meme with you. It all renders on this device. Nothing is uploaded.</p>
+      <nav class="kit-jumps" aria-label="Kit sections">
+        <a href="#generator">PFP frame</a>
+        <a href="#banners">Banners</a>
+        <a href="#assets">Mascot files</a>
+        <a href="#memes">Memes</a>
+        <a href="#palette">Palette</a>
+      </nav>
+    </header>
+
+    <section id="generator" class="section container">
+      <h2>Wolf Pack PFP</h2>
+      <p>Drop in a photo, or start from the Niko mascot. Pick a frame, add a corner badge, and download a 1024×1024 PNG.</p>
+      <div class="pfp-layout">
+        <div class="pfp-stage" id="pfp-stage">
+          <canvas id="pfp-canvas" class="pfp-canvas" width="1024" height="1024" tabindex="0" role="img"
+            aria-label="Wolf Pack PFP preview. Arrow keys reposition the photo when zoomed."></canvas>
+          <p class="pfp-hint" id="drop-hint">Drop a photo on the preview, or choose a file. Drag, or use the sliders, to crop.</p>
+        </div>
+        <form class="pfp-controls" id="pfp-form">
+          <div class="pfp-actions">
+            <label class="btn secondary file-btn">
+              Choose photo
+              <input id="photo" type="file" accept="image/*" />
+            </label>
+            <button type="button" class="btn secondary" id="use-mascot">Try with Niko Mascot</button>
+            <button type="button" class="btn secondary" id="pfp-reset">Reset crop</button>
+          </div>
+          <p id="pfp-status" class="pfp-status" role="status" aria-live="polite">Loading the Niko mascot…</p>
+
+          <fieldset class="pfp-field">
+            <legend>Frame</legend>
+            <div class="choice-grid">
+              <label class="choice"><input type="radio" name="frame" value="halo" checked /> Base Blue Halo</label>
+              <label class="choice"><input type="radio" name="frame" value="diamonds" /> Diamond Paws Ring</label>
+              <label class="choice"><input type="radio" name="frame" value="gold" /> Alpha Gold Crest</label>
+              <label class="choice"><input type="radio" name="frame" value="neon" /> Neon Guardian Frame</label>
+              <label class="choice"><input type="radio" name="frame" value="minimal" /> Minimal Wolf Corner Badge</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="pfp-field">
+            <legend>Corner badge</legend>
+            <div class="choice-grid choice-grid-badges">
+              <label class="choice"><input type="radio" name="badge" value="none" /> None</label>
+              <label class="choice"><input type="radio" name="badge" value="niko" checked /> $NIKO</label>
+              <label class="choice"><input type="radio" name="badge" value="paws" /> DIAMOND PAWS</label>
+              <label class="choice"><input type="radio" name="badge" value="pack" /> WOLF PACK</label>
+              <label class="choice"><input type="radio" name="badge" value="guardian" /> GUARDIAN OF BASE</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="pfp-field">
+            <legend>Crop</legend>
+            <div class="seg" role="group" aria-label="Preview shape">
+              <button type="button" class="seg-btn" id="shape-square" data-shape="square" aria-pressed="true">Square</button>
+              <button type="button" class="seg-btn" id="shape-circle" data-shape="circle" aria-pressed="false">Circle</button>
+            </div>
+            <div class="pfp-sliders">
+              <label for="zoom">Zoom <output id="zoom-out" for="zoom">1.00×</output></label>
+              <input id="zoom" type="range" min="1" max="3" step="0.01" value="1" />
+              <label for="pan-x">Horizontal <output id="pan-x-out" for="pan-x">0</output></label>
+              <input id="pan-x" type="range" min="-100" max="100" step="1" value="0" />
+              <label for="pan-y">Vertical <output id="pan-y-out" for="pan-y">0</output></label>
+              <input id="pan-y" type="range" min="-100" max="100" step="1" value="0" />
+            </div>
+          </fieldset>
+
+          <button type="button" class="btn primary" id="pfp-download" disabled>Download PNG (1024×1024)</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="glow-divider"></div>
+
+    <section id="banners" class="section container">
+      <h2>X banners</h2>
+      <p>1500×500 headers drawn from the official mascot. Download the PNG and set it on X.</p>
+      <div class="banner-grid">
+        <article class="card banner-card">
+          <h3>NIKO — The Wolf of Base</h3>
+          <canvas class="banner-canvas" id="banner-wolf" width="1500" height="500" data-banner="wolf"
+            aria-label="Banner preview: NIKO — The Wolf of Base"></canvas>
+          <button type="button" class="btn primary banner-download" data-canvas="banner-wolf"
+            data-filename="niko-banner-wolf-of-base.png">Download PNG</button>
+        </article>
+        <article class="card banner-card">
+          <h3>Diamond Paws / Guardian of DeFi</h3>
+          <canvas class="banner-canvas" id="banner-paws" width="1500" height="500" data-banner="paws"
+            aria-label="Banner preview: Diamond Paws, Guardian of DeFi"></canvas>
+          <button type="button" class="btn primary banner-download" data-canvas="banner-paws"
+            data-filename="niko-banner-diamond-paws.png">Download PNG</button>
+        </article>
+        <article class="card banner-card">
+          <h3>Wolf Pack</h3>
+          <canvas class="banner-canvas" id="banner-pack" width="1500" height="500" data-banner="pack"
+            aria-label="Banner preview: Wolf Pack, born on Base"></canvas>
+          <button type="button" class="btn primary banner-download" data-canvas="banner-pack"
+            data-filename="niko-banner-wolf-pack.png">Download PNG</button>
+        </article>
+      </div>
+    </section>
+
+    <div class="glow-divider"></div>
+
+    <section id="assets" class="section container">
+      <h2>Official mascot &amp; logo</h2>
+      <p>The same art the site uses. One click saves the file.</p>
+      <div class="asset-grid">
+        <article class="card asset-card">
+          <img src="/assets/coin.png" alt="NIKO mascot head on a Base-blue field" width="1024" height="1024" />
+          <h3>Mascot head</h3>
+          <p>1024×1024 PNG</p>
+          <a class="btn primary" href="/assets/coin.png" download="niko-mascot-head.png">Download PNG</a>
+        </article>
+        <article class="card asset-card">
+          <img src="/assets/logo.png" alt="Full-body NIKO mascot in a blue hoodie" width="1024" height="1536" />
+          <h3>Full mascot</h3>
+          <p>1024×1536 PNG</p>
+          <a class="btn primary" href="/assets/logo.png" download="niko-mascot.png">Download PNG</a>
+        </article>
+        <article class="card asset-card">
+          <img src="/assets/niko-wolf.svg" alt="" width="100" height="100" />
+          <h3>Line mark</h3>
+          <p>SVG logo</p>
+          <a class="btn primary" href="/assets/niko-wolf.svg" download="niko-wolf.svg">Download SVG</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="glow-divider"></div>
+
+    <section id="memes" class="section container">
+      <h2>Quick meme maker</h2>
+      <p>Start from a template or write your own top and bottom lines. Captions are drawn in capitals on the official mascot.</p>
+      <div class="meme-layout">
+        <canvas id="meme-canvas" class="meme-canvas" width="1080" height="1080" role="img"
+          aria-label="Meme preview"></canvas>
+        <form class="meme-controls" id="meme-form">
+          <fieldset class="pfp-field">
+            <legend>Templates</legend>
+            <div class="choice-grid">
+              <button type="button" class="choice meme-template" data-top="GM" data-bottom="STILL AWAKE">GM · Still awake</button>
+              <button type="button" class="choice meme-template" data-top="SEND IT" data-bottom="THAT MEANT HOPE">Send it · That meant hope</button>
+              <button type="button" class="choice meme-template" data-top="DIAMOND PAWS" data-bottom="FEW UNDERSTOOD">Diamond Paws</button>
+              <button type="button" class="choice meme-template" data-top="SMELLS A RUG" data-bottom="BEFORE THE CHART">Smells a rug</button>
+            </div>
+          </fieldset>
+          <label class="field-label" for="meme-top">Top caption</label>
+          <input class="text-input" id="meme-top" name="meme-top" type="text" maxlength="42" value="GM" autocomplete="off" />
+          <label class="field-label" for="meme-bottom">Bottom caption</label>
+          <input class="text-input" id="meme-bottom" name="meme-bottom" type="text" maxlength="42" value="STILL AWAKE" autocomplete="off" />
+          <button type="button" class="btn primary" id="meme-download">Download PNG</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="glow-divider"></div>
+
+    <section id="palette" class="section container">
+      <h2>Brand palette</h2>
+      <p>These swatches are the colors already in the site stylesheet. Click one to copy the hex.</p>
+      <div class="swatch-grid">
+        <button class="swatch copy" type="button" data-copy="#hex-night" style="--swatch:#0b1020" aria-label="Copy Night #0b1020">
+          <span class="swatch-chip" aria-hidden="true"></span>
+          <span class="swatch-name">Night</span>
+          <code id="hex-night">#0b1020</code>
+        </button>
+        <button class="swatch copy" type="button" data-copy="#hex-starlight" style="--swatch:#e8eefc" aria-label="Copy Starlight #e8eefc">
+          <span class="swatch-chip" aria-hidden="true"></span>
+          <span class="swatch-name">Starlight</span>
+          <code id="hex-starlight">#e8eefc</code>
+        </button>
+        <button class="swatch copy" type="button" data-copy="#hex-base" style="--swatch:#2563eb" aria-label="Copy Base Blue #2563eb">
+          <span class="swatch-chip" aria-hidden="true"></span>
+          <span class="swatch-name">Base Blue</span>
+          <code id="hex-base">#2563eb</code>
+        </button>
+        <button class="swatch copy" type="button" data-copy="#hex-deep" style="--swatch:#1d4ed8" aria-label="Copy Deep Blue #1d4ed8">
+          <span class="swatch-chip" aria-hidden="true"></span>
+          <span class="swatch-name">Deep Blue</span>
+          <code id="hex-deep">#1d4ed8</code>
+        </button>
+        <button class="swatch copy" type="button" data-copy="#hex-halo" style="--swatch:#67e8f9" aria-label="Copy Halo Cyan #67e8f9">
+          <span class="swatch-chip" aria-hidden="true"></span>
+          <span class="swatch-name">Halo Cyan</span>
+          <code id="hex-halo">#67e8f9</code>
+        </button>
+        <button class="swatch copy" type="button" data-copy="#hex-signal" style="--swatch:#2b9eff" aria-label="Copy Signal Blue #2b9eff">
+          <span class="swatch-chip" aria-hidden="true"></span>
+          <span class="swatch-name">Signal Blue</span>
+          <code id="hex-signal">#2b9eff</code>
+        </button>
+        <button class="swatch copy" type="button" data-copy="#hex-violet" style="--swatch:#a78bfa" aria-label="Copy Pack Violet #a78bfa">
+          <span class="swatch-chip" aria-hidden="true"></span>
+          <span class="swatch-name">Pack Violet</span>
+          <code id="hex-violet">#a78bfa</code>
+        </button>
+        <button class="swatch copy" type="button" data-copy="#hex-green" style="--swatch:#22c55e" aria-label="Copy Loyalty Green #22c55e">
+          <span class="swatch-chip" aria-hidden="true"></span>
+          <span class="swatch-name">Loyalty Green</span>
+          <code id="hex-green">#22c55e</code>
+        </button>
+      </div>
+      <div class="card contract-card">
+        <h3>Contract</h3>
+        <code id="contractDisplay">0x422273666d77f504e30e2573c063c7c50cce8453</code>
+        <button class="copy" type="button" data-copy="#contractDisplay" aria-label="Copy contract address">Copy</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container foot-inner">
+      <div class="brand">
+        <img src="/assets/niko-wolf.svg" class="brand-logo small" alt="" width="28" height="28" />
+        <span class="brand-name">$NIKO</span>
+      </div>
+      <div class="foot-right">© <span id="year"></span> NIKO — The Wolf of Base.</div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/kit.js"></script>
+</body>
+
+</html>
