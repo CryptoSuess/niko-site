@@ -288,7 +288,7 @@ document.addEventListener('keydown', (e) => {
 // --- Supply counter animation
 (function animateSupplyWhenVisible() {
   const supplyCard = Array.from(document.querySelectorAll('#token .card'))
-    .find(c => /Total Supply/i.test(c.textContent));
+    .find(c => /Supply After Burns/i.test(c.textContent));
   if (!supplyCard) return;
   const p = supplyCard.querySelector('p');
   if (!p) return;
