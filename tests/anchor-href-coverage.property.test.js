@@ -2,7 +2,7 @@
  * Feature: niko-site-fixes, Property 2: All anchor elements have href attributes
  * Validates: Requirements 5.3
  *
- * Property: For any anchor (<a>) element in the HTML source of both pages,
+ * Property: For any anchor (<a>) element in the HTML source of the site pages,
  * the element should have a non-empty href attribute, ensuring graceful
  * degradation without JavaScript.
  */
@@ -21,12 +21,10 @@ function getAnchors(filePath) {
 }
 
 describe('Property 2: All anchor elements have href attributes', () => {
-  const indexAnchors = getAnchors(resolve(siteDir, 'index.html'));
-  const wolfpaperAnchors = getAnchors(resolve(siteDir, 'wolfpaper.html'));
-  const allAnchors = [
-    ...indexAnchors.map((a) => ({ page: 'index.html', anchor: a })),
-    ...wolfpaperAnchors.map((a) => ({ page: 'wolfpaper.html', anchor: a })),
-  ];
+  const pages = ['index.html', 'wolfpaper.html', 'saga.html'];
+  const allAnchors = pages.flatMap((page) =>
+    getAnchors(resolve(siteDir, page)).map((anchor) => ({ page, anchor }))
+  );
 
   it('every anchor element across both pages has a non-empty href (property-based)', () => {
     // Use fast-check to randomly sample anchors and verify the property holds

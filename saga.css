@@ -1,0 +1,285 @@
+/* Saga reader. Shares the site shell in styles.css. */
+
+body.saga-page .float-cta {
+  display: none !important;
+}
+
+.saga-hero {
+  padding: 28px 0 4px;
+}
+
+.saga-hero .kicker {
+  display: inline-block;
+}
+
+.saga-hero h1 {
+  font-size: clamp(34px, 6vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 10px 0 8px;
+}
+
+.saga-hero .tagline {
+  margin: 0 0 10px;
+  color: #bcd2ff;
+  font-size: 18px;
+}
+
+.saga-status {
+  margin: 0;
+  max-width: 62ch;
+  color: #9ab3ff;
+}
+
+.act-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.act-card {
+  background: rgba(14, 23, 51, .78);
+  border: 1px solid #1b2b63;
+  border-radius: 14px;
+  padding: 14px;
+  min-width: 0;
+}
+
+.act-card.is-current {
+  border-color: rgba(103, 232, 249, .55);
+  box-shadow: 0 0 0 1px rgba(103, 232, 249, .18), 0 10px 30px rgba(37, 99, 235, .16);
+}
+
+.act-kicker {
+  margin: 0 0 4px;
+  color: #67e8f9;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.act-card h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.act-tagline {
+  margin: 8px 0 0;
+  color: #bcd2ff;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.act-meta {
+  margin: 10px 0 0;
+  color: #9ab3ff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.saga-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin: 22px 0 56px;
+}
+
+.chapter-rail {
+  background: rgba(14, 23, 51, .82);
+  border: 1px solid #1b2b63;
+  border-radius: 16px;
+  padding: 4px 12px 12px;
+}
+
+.chapter-rail summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: #e8eefc;
+  padding: 12px 4px;
+  position: sticky;
+  top: 0;
+  background: rgba(14, 23, 51, .96);
+  z-index: 1;
+}
+
+.chapter-rail summary::-webkit-details-marker {
+  display: none;
+}
+
+.rail-act h3 {
+  margin: 14px 8px 6px;
+  font-size: 13px;
+  color: #a6c3ff;
+  font-weight: 700;
+}
+
+.rail-act:first-child h3 {
+  margin-top: 4px;
+}
+
+.rail-chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chapter-link {
+  display: block;
+  padding: 8px 10px;
+  margin: 2px 0;
+  border-radius: 10px;
+  color: #cfe3ff;
+  text-decoration: none;
+  line-height: 1.35;
+  border: 1px solid transparent;
+}
+
+.chapter-link.is-sealed {
+  color: #9ab3ff;
+}
+
+.chapter-link:hover {
+  background: rgba(37, 99, 235, .16);
+  color: #fff;
+}
+
+.chapter-link[aria-current="true"] {
+  background: rgba(37, 99, 235, .24);
+  border-color: rgba(103, 232, 249, .45);
+  color: #fff;
+}
+
+.chapter-link:focus-visible,
+.chapter-pager .btn:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 2px;
+}
+
+.chapter-view {
+  scroll-margin-top: 80px;
+  background: rgba(10, 16, 32, .82);
+  border: 1px solid rgba(27, 43, 99, .95);
+  border-radius: 18px;
+  padding: clamp(18px, 4vw, 40px);
+  min-height: 280px;
+  box-shadow: 0 16px 50px rgba(0, 0, 0, .25);
+}
+
+.chapter-kicker {
+  margin: 0 0 8px;
+  color: #67e8f9;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: .04em;
+}
+
+.chapter-title,
+.sealed-panel h2,
+.chapter-missing h2 {
+  margin: 0 0 18px;
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  scroll-margin-top: 84px;
+}
+
+.chapter-body {
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.chapter-body p {
+  margin: 0 0 0.95em;
+}
+
+.chapter-body p:last-child {
+  margin-bottom: 0;
+}
+
+.chapter-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+
+.chapter-view > .chapter-pager:last-child {
+  margin: 28px 0 0;
+}
+
+.pager-label {
+  color: #9ab3ff;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.chapter-pager .is-disabled {
+  opacity: .4;
+  pointer-events: none;
+}
+
+.sealed-panel {
+  margin: 0 0 8px;
+  padding: 36px 18px;
+  border-radius: 16px;
+  border: 1px dashed rgba(103, 232, 249, .45);
+  background:
+    radial-gradient(520px 160px at 50% 0%, rgba(37, 99, 235, .18), transparent 70%),
+    rgba(15, 27, 58, .72);
+  text-align: center;
+}
+
+.sealed-panel h2 {
+  margin: 0;
+}
+
+@media (min-width: 801px) {
+  .chapter-rail {
+    position: sticky;
+    top: 76px;
+    max-height: calc(100vh - 96px);
+    overflow: auto;
+  }
+}
+
+@media (max-width: 800px) {
+  .saga-layout {
+    grid-template-columns: 1fr;
+    margin-bottom: 32px;
+  }
+
+  .pager-top {
+    display: none;
+  }
+
+  .chapter-pager {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    margin-left: -18px;
+    margin-right: -18px;
+    padding: 10px 18px;
+    background: #0b1020;
+    border-top: 1px solid rgba(27, 43, 99, .8);
+  }
+}
+
+@media (max-width: 420px) {
+  .chapter-pager {
+    flex-wrap: wrap;
+  }
+
+  .chapter-pager .btn,
+  .chapter-pager .is-disabled {
+    flex: 1 1 120px;
+    text-align: center;
+  }
+}

@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "vitest --run"
+    "test": "vitest --run",
+    "release-chapter": "node scripts/release-chapter.mjs"
   },
   "devDependencies": {
     "fast-check": "^4.1.1",

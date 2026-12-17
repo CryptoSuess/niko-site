@@ -264,17 +264,20 @@ document.querySelectorAll('.copy[data-copy]').forEach(btn => {
   });
 });
 
-// --- Floating CTA (mobile)
-(function mountFloatCTA() {
-  const cta = document.createElement('a');
-  cta.className = 'float-cta';
-  cta.href = URLS.wolfpaper;
-  cta.innerHTML = '📜 Wolf Paper';
-  document.body.appendChild(cta);
-})();
+// --- Floating CTA (mobile). The saga reader has its own chapter pager.
+if (!document.body.classList.contains('saga-page')) {
+  (function mountFloatCTA() {
+    const cta = document.createElement('a');
+    cta.className = 'float-cta';
+    cta.href = URLS.wolfpaper;
+    cta.innerHTML = '📜 Wolf Paper';
+    document.body.appendChild(cta);
+  })();
+}
 
 // --- Keyboard shortcuts: W = Wolf Paper, B = Buy, C = Chart
 document.addEventListener('keydown', (e) => {
+  if (document.body.classList.contains('saga-page')) return;
   if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
   const k = e.key.toLowerCase();
   if (k === 'w') window.location.href = URLS.wolfpaper;

@@ -76,13 +76,16 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 64px;
+  gap: 12px;
+  height: auto;
+  min-height: 64px;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .brand-logo {
@@ -110,6 +113,9 @@ body {
 .links {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 8px;
 }
 
 .links a {
@@ -835,7 +841,7 @@ code {
     left: 0;
     right: 0;
     flex-direction: column;
-    background: rgba(10, 16, 32, .96);
+    background: #0b1020;
     border-bottom: 1px solid rgba(27, 35, 66, .6);
     padding: 16px 20px;
     gap: 12px;
@@ -845,6 +851,7 @@ code {
 
   .nav.open .links {
     display: flex;
+    z-index: 30;
   }
 
   .links a {
