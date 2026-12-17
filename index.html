@@ -41,6 +41,7 @@
       <nav class="links">
         <a href="#about">About</a>
         <a href="#token">Token</a>
+        <a href="#security">Security</a>
         <a href="#links">Links</a>
         <a href="#projects">Projects</a>
         <a href="/wolfpaper.html" class="btn secondary">📜 Wolf Paper</a>
@@ -140,6 +141,68 @@
     </div>
     <div id="oracle-widget" data-oracle-fallback="oracle/oracle-snapshot.json"></div>
     <div class="notice reveal">* Always verify the contract address in our official channels before trading.</div>
+  </section>
+
+  <div class="glow-divider"></div>
+
+  <!-- ON-CHAIN TRANSPARENCY & SECURITY -->
+  <section id="security" class="section container security" style="position:relative;">
+    <h2 class="reveal">On-Chain Transparency &amp; Security</h2>
+    <p class="reveal">Every claim below links straight to the chain, the lock, or an independent scan.</p>
+    <div class="security-grid reveal-stagger reveal">
+      <div class="card">
+        <h3>Verified Contract &amp; Renounced Ownership</h3>
+        <p>Source verified, ownership renounced (0x0000...0000), 0% buy/sell/transfer tax, no mint, blacklist, pause, or proxy functions.</p>
+        <p class="security-meta">Base, Chain ID 8453</p>
+        <div class="security-addr">
+          <code id="securityContract">0x422273666d77f504e30e2573c063c7c50cce8453</code>
+          <button class="copy" type="button" data-copy="#securityContract" aria-label="Copy contract address">Copy</button>
+        </div>
+        <p class="security-links"><a href="https://basescan.org/token/0x422273666d77f504e30e2573c063c7c50cce8453" target="_blank" rel="noopener noreferrer">BaseScan</a></p>
+      </div>
+      <div class="card">
+        <h3>Liquidity Locked Until 9999</h3>
+        <p>99.94% of the Uniswap V3 NIKO/WETH LP locked until 9999-01-01 via GoPlus SafeToken Locker.</p>
+        <div class="security-addr">
+          <code id="securityLp">0xa800f8f40afe96c15eab496c7194f84cae486990</code>
+          <button class="copy" type="button" data-copy="#securityLp" aria-label="Copy liquidity pool address">Copy</button>
+        </div>
+        <p class="security-links"><a href="https://lock.gopluslabs.io/legacy/lock/detail/v3/8453/2609" target="_blank" rel="noopener noreferrer">Direct lock proof</a></p>
+      </div>
+      <div class="card">
+        <h3>Team Vesting &amp; Supply Burn</h3>
+        <p>Team allocation locked in UNCX Token Vesting.</p>
+        <div class="security-addr">
+          <code id="securityVesting">0xa82685520c463a752d5319e6616e4e5fd0215e33</code>
+          <button class="copy" type="button" data-copy="#securityVesting" aria-label="Copy vesting contract address">Copy</button>
+        </div>
+        <p>~25.5% of supply permanently burned (0x...dEaD).</p>
+        <div class="security-addr">
+          <code id="securityBurn">0x000000000000000000000000000000000000dEaD</code>
+          <button class="copy" type="button" data-copy="#securityBurn" aria-label="Copy burn address">Copy</button>
+        </div>
+        <p class="security-links">
+          <a href="https://basescan.org/address/0xa82685520c463a752d5319e6616e4e5fd0215e33" target="_blank" rel="noopener noreferrer">Vesting contract on BaseScan</a>
+          <a href="https://basescan.org/token/0x422273666d77f504e30e2573c063c7c50cce8453?a=0x000000000000000000000000000000000000dEaD" target="_blank" rel="noopener noreferrer">Burn address on BaseScan</a>
+        </p>
+      </div>
+      <div class="card">
+        <h3>Independent Security Scans</h3>
+        <p class="security-links">
+          <a href="https://gopluslabs.io/token-security/8453/0x422273666d77f504e30e2573c063c7c50cce8453" target="_blank" rel="noopener noreferrer">GoPlus Security</a>
+          <a href="https://honeypot.is/base?address=0x422273666d77f504e30e2573c063c7c50cce8453" target="_blank" rel="noopener noreferrer">Honeypot.is</a>
+        </p>
+      </div>
+      <div class="card">
+        <h3>Official Ecosystem &amp; Channels</h3>
+        <p>Live Utility Hub is a read-only multi-chain radar and token research tool.</p>
+        <p class="security-links">
+          <a href="https://nikospire.com" target="_blank" rel="noopener noreferrer">Live Utility Hub</a>
+          <a href="https://x.com/NikoToken" target="_blank" rel="noopener noreferrer">X @NikoToken</a>
+          <a href="https://t.me/NikoTokenOfficial" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </p>
+      </div>
+    </div>
   </section>
 
   <div class="glow-divider"></div>
