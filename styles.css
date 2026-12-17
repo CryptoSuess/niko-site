@@ -198,8 +198,8 @@ body {
   grid-template-columns: 1.1fr .9fr;
   gap: 28px;
   align-items: center;
-  padding: 80px 20px 60px;
-  min-height: 85vh;
+  padding: 36px 20px 28px;
+  min-height: 0;
 }
 
 .hero-copy {
@@ -232,11 +232,17 @@ body {
 }
 
 .cta {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+  max-width: 560px;
   margin: 22px 0;
-  flex-wrap: wrap;
   animation: fadeSlideUp .8s ease .3s both;
+}
+
+.cta .btn {
+  margin: 0;
+  text-align: center;
 }
 
 .badges {
@@ -408,10 +414,30 @@ blockquote {
 }
 
 /* ===== TOKEN SECTION ===== */
+.grid,
 .token .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
+  align-items: stretch;
+}
+
+.grid > .card,
+.card-grid > .card,
+.five-grid > .card {
+  height: 100%;
+}
+
+.five-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.five-grid > * {
+  grid-column: span 2;
+}
+
+.five-grid > :nth-child(n + 4) {
+  grid-column: span 3;
 }
 
 code {
@@ -454,7 +480,7 @@ code {
 /* ===== LINKS SECTION ===== */
 .links-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -485,6 +511,21 @@ code {
   transform: translateY(-4px);
   border-color: #67e8f9;
   box-shadow: 0 12px 40px rgba(103, 232, 249, .15);
+}
+
+.projectcard.is-static {
+  cursor: default;
+  gap: 10px;
+}
+
+.projectcard.is-static:hover {
+  transform: none;
+  border-color: rgba(43, 158, 255, .25);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .2);
+}
+
+.projectcard.is-static .soon-badge {
+  margin: 4px 0 0;
 }
 
 .projectcard h3 {
@@ -782,9 +823,9 @@ code {
   .hero {
     grid-template-columns: 1fr;
     gap: 16px;
-    padding-top: 40px;
-    padding-bottom: 88px;
-    min-height: auto;
+    padding-top: 28px;
+    padding-bottom: 72px;
+    min-height: 0;
   }
   .hero-art { order: 2; }
   .coin { max-width: 340px; margin: 0 auto; }
@@ -792,8 +833,12 @@ code {
 
 @media (max-width: 900px) {
   .token .grid { grid-template-columns: repeat(2, 1fr); }
-  .links-grid { grid-template-columns: repeat(2, 1fr); }
+  .links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .projects-grid { grid-template-columns: 1fr; }
+  .card-grid { grid-template-columns: 1fr; }
+  .five-grid { grid-template-columns: 1fr; }
+  .five-grid > *,
+  .five-grid > :nth-child(n + 4) { grid-column: auto; }
 }
 
 /* ===== HAMBURGER MENU ===== */
@@ -859,7 +904,7 @@ code {
 @media (max-width: 600px) {
   .hero h1 { font-size: 32px; }
   .token .grid { grid-template-columns: 1fr; }
-  .links-grid { grid-template-columns: 1fr; }
+  .links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .nav-toggle {
     display: flex;

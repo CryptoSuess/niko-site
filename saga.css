@@ -68,7 +68,7 @@ body.saga-page .float-cta {
 
 .act-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   margin-top: 22px;
 }
@@ -450,6 +450,8 @@ body.saga-page .float-cta {
 }
 
 @media (max-width: 800px) {
+  .act-grid { grid-template-columns: 1fr; }
+
   .saga-layout {
     grid-template-columns: 1fr;
     margin-bottom: 32px;
