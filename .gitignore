@@ -1,1 +1,5 @@
 node_modules/
+
+# Private manuscript. Release chapters with `npm run release-chapter`.
+# Never commit unreleased chapter titles or text.
+*lore*.json
