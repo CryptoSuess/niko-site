@@ -5,6 +5,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>NIKO — Wolf Paper</title>
+    <meta name="description" content="The legend, mission, and tokenomics of NIKO — The Wolf of Base." />
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="canonical" href="https://thewolfofbase.xyz/wolfpaper" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -12,7 +15,12 @@
     <meta property="og:title" content="NIKO — Wolf Paper" />
     <meta property="og:description" content="The legend, mission, and tokenomics of NIKO — The Wolf of Base." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/assets/niko-wolf.svg" />
+    <meta property="og:url" content="https://thewolfofbase.xyz/wolfpaper" />
+    <meta property="og:image" content="https://thewolfofbase.xyz/assets/niko-wolf.svg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="NIKO — Wolf Paper" />
+    <meta name="twitter:description" content="The legend, mission, and tokenomics of NIKO — The Wolf of Base." />
+    <meta name="twitter:image" content="https://thewolfofbase.xyz/assets/niko-wolf.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <style>
         /* Page-local tweaks only; keeps your main CSS intact */
@@ -81,6 +89,11 @@
 
         .pill-link:hover {
             filter: brightness(1.08)
+        }
+
+        button.pill-link {
+            font: inherit;
+            cursor: pointer;
         }
 
         .muted {
@@ -152,8 +165,11 @@
     </style>
 </head>
 
-<body>
+<body class="paper-page">
     <a href="#main-content" class="skip-link">Skip to content</a>
+    <div class="starfield" aria-hidden="true">
+        <canvas id="starCanvas"></canvas>
+    </div>
 
     <!-- Top Nav matching your site -->
     <div class="nav">
@@ -166,13 +182,14 @@
                 <span class="hamburger"></span>
             </button>
             <div class="links">
-                <a href="/">About</a>
+                <a href="/#about">About</a>
                 <a href="/#token">Token</a>
                 <a href="/#links">Links</a>
+                <a href="/#projects">Projects</a>
                 <a class="btn secondary" href="/wolfpaper.html" aria-current="page">📜 Wolf Paper</a>
                 <a class="btn secondary" href="/saga.html">📖 The Saga</a>
                 <a class="btn buy"
-                    href="https://app.uniswap.org/explore/tokens/base/0x422273666d77f504e30e2573c063c7c50cce8453"
+                    href="https://app.uniswap.org/swap?inputCurrency=ETH&outputCurrency=0x422273666d77f504e30e2573c063c7c50cce8453&chain=base"
                     target="_blank" rel="noopener">Buy</a>
             </div>
         </div>
@@ -184,7 +201,7 @@
             <h1>🐺 The Wolf Paper</h1>
             <p class="tagline">NIKO — The Wolf of Base · “Loyalty is our Value. Strength is our Pack.”</p>
             <div class="callout">
-                Today, NIKO stands as the <strong>Guardian Wolf of Base</strong> — the first Guardian of BlockChains, sworn to
+                Today, NIKO stands as the <strong>Guardian Wolf of Base</strong> — the first Guardian of Blockchains, sworn to
                 protect Ethereum, Base, and the entire DeFi galaxy.<br>
                 Born on Base, destined to guard all chains. Act I is the beginning of his legend…
             </div>
@@ -222,8 +239,8 @@
 
                     <!-- Tiny interactive easter egg -->
                     <div style="margin-top:12px">
-                        <a class="pill-link" id="relicBtn" href="javascript:void(0)">🗝 Reveal a relic from NIKO’s
-                            den</a>
+                        <button class="pill-link" id="relicBtn" type="button">🗝 Reveal a relic from NIKO’s
+                            den</button>
                         <div id="relicOut" class="muted" style="margin-top:8px;"></div>
                     </div>
                 </div>
@@ -314,7 +331,7 @@
                         <div class="card">
                             <h3>Total Supply</h3>
                             <p class="mono"><strong>849,500,000</strong> $NIKO</p>
-                            <button class="copy" data-copy="849500000">Copy</button>
+                            <button class="copy" type="button" data-copy="849500000">Copy</button>
                         </div>
                         <div class="card">
                             <h3>Guardian Vault</h3>
@@ -383,7 +400,7 @@
                         <strong>Phase III:</strong> Multi-chain guardian network<br>
                         <strong>Phase IV:</strong> Universal DeFi protection
                         <br><br>
-                        The Wolf of Base becomes the Guardian of BlockChains — not by abandoning home, 
+                        The Wolf of Base becomes the Guardian of Blockchains — not by abandoning home, 
                         but by expanding the protection to all who need it.
                     </div>
                 </div>
@@ -487,11 +504,13 @@
         <div class="container foot-inner">
             <small>© 2025 NIKO — The Wolf of Base.</small>
             <div class="links">
-                <a href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+                <a href="https://t.me/+2pnnko2IHooxMjcx" target="_blank" rel="noopener">Telegram</a>
                 <a href="https://x.com/NikoToken" target="_blank" rel="noopener">X</a>
-                <a href="https://dexscreener.com/base/0xa800f8f40afe96c15eab496c7194f84cae486990" target="_blank"
+                <a href="https://dexscreener.com/base/0x422273666d77f504e30e2573c063c7c50cce8453" target="_blank"
                     rel="noopener">DexScreener</a>
-                <a href="https://www.dextools.io/app/en/token/noki" target="_blank" rel="noopener">DEXTools</a>
+                <a href="https://www.dextools.io/app/token/noki" target="_blank" rel="noopener">DEXTools</a>
+                <a href="https://basescan.org/token/0x422273666d77f504e30e2573c063c7c50cce8453" target="_blank"
+                    rel="noopener">BaseScan</a>
             </div>
         </div>
     </div>
@@ -503,6 +522,7 @@
             const toggle = document.querySelector('.nav-toggle');
             const nav = document.querySelector('.nav');
             if (!toggle || !nav) return;
+            toggle.dataset.bound = '1';
             toggle.addEventListener('click', () => {
                 const isOpen = nav.classList.toggle('open');
                 toggle.setAttribute('aria-expanded', String(isOpen));
@@ -517,7 +537,21 @@
 
         // Accordion toggles
         document.querySelectorAll('[data-acc]').forEach(hd => {
-            hd.addEventListener('click', () => hd.parentElement.classList.toggle('open'));
+            const panel = hd.parentElement;
+            hd.setAttribute('role', 'button');
+            hd.tabIndex = 0;
+            const sync = () => hd.setAttribute('aria-expanded', String(panel.classList.contains('open')));
+            sync();
+            const togglePanel = () => {
+                panel.classList.toggle('open');
+                sync();
+            };
+            hd.addEventListener('click', togglePanel);
+            hd.addEventListener('keydown', (event) => {
+                if (event.key !== 'Enter' && event.key !== ' ') return;
+                event.preventDefault();
+                togglePanel();
+            });
         });
 
         // Reveal on scroll
@@ -573,6 +607,7 @@
             document.getElementById('relicOut').textContent = msg;
         });
     </script>
+    <script src="/script.js"></script>
 </body>
 
 
