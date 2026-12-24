@@ -560,6 +560,11 @@
 
     const openCount = chapterByNumber.size;
     statusEl.textContent = `${openCount} of ${total} chapters released. The rest stay sealed until the Alpha says so.`;
+    const openRange = openCount === 1 ? 'Chapter 1 is open' : `Chapters 1–${openCount} are open`;
+    const pageDescription = `${data.meta.title} — ${data.meta.subtitle}. ${openRange}. Later chapters stay sealed until the Alpha says so.`;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', pageDescription);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', pageDescription);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', pageDescription);
     progressBar.style.width = `${Math.max((openCount / total) * 100, 0)}%`;
     document.getElementById('chapter-summary').textContent = `Chapters · ${openCount} open`;
 

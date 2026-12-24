@@ -117,7 +117,7 @@ describe('lore codex spoiler safety', () => {
     expect(Array.isArray(entries)).toBe(true);
     const unlocked = entries.filter((entry) => entry.sealed !== true);
     expect(unlocked.length).toBeGreaterThanOrEqual(4);
-    expect(unlocked.length).toBeLessThanOrEqual(6);
+    expect(unlocked.length).toBeLessThanOrEqual(20);
     for (const entry of unlocked) {
       expect(entry.sealed).toBe(false);
       expect(entry.unlockChapter).toBeLessThanOrEqual(released.releasedThrough);
@@ -167,16 +167,23 @@ describe('lore codex spoiler safety', () => {
     expect(tabs).toEqual(['All', 'Characters', 'Factions', 'Locations', 'Artifacts']);
   });
 
-  it('points the chapter alert at the official X and Telegram links from the home page', () => {
+  it('points the chapter alert at the official X, Telegram, and Discord links from the home page', () => {
     const indexHtml = read('index.html');
     const alert = saga.querySelector('#drop-alert-template');
     expect(alert).toBeTruthy();
     expect(alert.innerHTML).toContain('Want the alert when Chapter');
-    const hrefs = Array.from(alert.content.querySelectorAll('a')).map((link) => link.getAttribute('href'));
-    expect(hrefs).toContain('https://x.com/NikoToken');
-    expect(hrefs).toContain('https://t.me/NikoTokenOfficial');
+    const links = Array.from(alert.content.querySelectorAll('a'));
+    const hrefs = links.map((link) => link.getAttribute('href'));
+    expect(hrefs).toEqual([
+      'https://x.com/NikoToken',
+      'https://t.me/NikoTokenOfficial',
+      'https://discord.gg/z5SnBqvSRt',
+    ]);
+    expect(links.map((link) => link.textContent.trim())).toEqual(['Follow on X', 'Telegram', 'Discord']);
     hrefs.forEach((href) => {
       expect(indexHtml).toContain(href);
     });
+    expect(index.querySelector('#discordLink')?.getAttribute('href')).toBe('https://discord.gg/z5SnBqvSRt');
+    expect(index.querySelector('#links .links-grid')?.querySelectorAll('.linkcard')).toHaveLength(9);
   });
 });

@@ -6,7 +6,7 @@
       "unlockChapter": 1,
       "category": "Characters",
       "title": "NIKO",
-      "summary": "The wolf who woke inside Base. Not a bot, not a whale, and not a dev hiding behind a burner. Black fur like midnight on-chain, white paws, a white chest, a black nose that could smell a rug before the chart showed weakness, and a tail tipped with blue flame. He did not know his name yet. His eyes opened with the cold blue fire of Base, answering holders who had been lied to, builders who kept building after nobody clapped, and traders who wanted something real. A dead Telegram chat flickered back to life. Someone said it sounded like a wolf. The silence broke, and NIKO took his first breath."
+      "summary": "The wolf who woke inside Base. Not a bot, not a whale, and not a dev hiding behind a burner. Black fur like midnight on-chain, white paws, a white chest, a black nose that could smell a rug before the chart showed weakness, and a tail tipped with blue flame. He was born in the trenches, chose Base at ToshiMart, and took the name NIKO because it sounded like something the pack could say. His first words were a refusal: without loyalty, hype is nothing. He is here to guard the chain, and to stay."
     },
     {
       "id": "those-who-stayed-awake",
@@ -17,6 +17,22 @@
       "summary": "Builders, degens, artists, gamblers, believers, and broken holders. They wandered the endless digital wilds with tired eyes and heavy bags. Some came chasing dreams, some chasing freedom, and some because they had nowhere else to go. They stayed awake while the rest of the world slept, watching candles flicker across black screens like campfires in a storm. They already spoke the language of the trenches: GM meant you were still alive, Based meant you still believed, Send it meant hope, Rug meant betrayal, and diamond hands meant pain with purpose."
     },
     {
+      "id": "the-old-dog",
+      "sealed": false,
+      "unlockChapter": 3,
+      "category": "Characters",
+      "title": "The Old Dog",
+      "summary": "Gray around the muzzle, one torn ear, and a collar made of broken contract tags. Every creature in ToshiMart gave him room. He read the three blue marks on NIKO's forehead, named Ethereum, Base, and Loyalty, and told the wolf the pack does not need a perfect leader. The pack needs a wolf who stays. Later he named the first true wallet a root: the part of something that grows where no one can see it yet."
+    },
+    {
+      "id": "pawone",
+      "sealed": false,
+      "unlockChapter": 6,
+      "category": "Characters",
+      "title": "PawOne",
+      "summary": "A tiny buy on Base, barely enough to move the chart. No profile picture, no banner, no clout. PawOne entered the quiet room with one message: \"Read the lore. I'm staying.\" No wen moon, no wen trending, no demand for a listing. The old dog called that wallet a root. PawOne also said Diamond Paws is about not betraying the pack, then answered NIKO's truth with the vow the room repeated: Diamond Paws forever."
+    },
+    {
       "id": "the-rugs",
       "sealed": false,
       "unlockChapter": 1,
@@ -25,12 +41,44 @@
       "summary": "In those days many believed every meme was doomed to die. The rugs had grown bold. They wore friendly faces, spoke in big promises, and said community first while counting exits in the shadows. They posted rockets while draining pools, and called everyone family until family became liquidity. The trenches learned the same test after them: the first red candle, the first whale sell, the first rumor, the first missing dev, the first locked chat, and then the first silence. People grew suspicious, harder, colder, faster to leave, and slower to believe. Trust became rarer than profit."
     },
     {
+      "id": "the-shadow",
+      "sealed": false,
+      "unlockChapter": 5,
+      "category": "Factions",
+      "title": "The Shadow",
+      "summary": "In the Rug Fields a tall, unsolid thing moved between dead tickers: a shadow made of copied roadmaps, fake audits, hidden wallets, and empty promises. Its face changed every second. It offered NIKO a green candle taller than any he had seen, then the silence that always follows the sell. NIKO stepped back. The shadow hissed that it could not be killed, because it is greed, fear, and impatience. NIKO answered that he would hunt it forever. The laughter remained. The fields were no longer completely dark."
+    },
+    {
+      "id": "the-first-pack",
+      "sealed": false,
+      "unlockChapter": 4,
+      "category": "Factions",
+      "title": "The First Pack",
+      "summary": "They were not many. A handful of wallets, a few meme makers, one chart watcher, one builder, and one person who only typed GM every morning. They were not rich, famous, or influencers. They stayed. When the first red candle came, some sold and the old silence returned. Then a tiny wallet wrote that Diamond Paws means now too, the GM holder posted \"Still here,\" and a terrible meme made someone laugh. The candle stopped falling because belief did. A pack is built from wolves who keep showing up."
+    },
+    {
       "id": "the-trenches",
       "sealed": false,
       "unlockChapter": 1,
       "category": "Locations",
       "title": "The Trenches",
-      "summary": "Not peace, and not safety. Silence. The kind that settles over empty wallets after the candles go red, hangs in Telegram rooms after the last believer stops typing, and follows a rug pull when the chart is dead, the dev is gone, and the only thing left is a contract address nobody wants to look at. Across the endless digital wilds, chains stretched like glowing rivers through the dark. The trenches had seen too much of that silence. Every day new tokens appeared like sparks. Most vanished. Names, promises, and roadmaps came and went."
+      "summary": "Not a place you could find on a map. The trenches exist wherever hope and risk meet: late-night chats, half-built websites, launch charts, failed raids, and wallets that had seen better days. Ethereum kept ancient trenches. Solana kept speed trenches. Base kept younger, hungrier ones. After the rugs, silence settled over empty wallets and locked Telegram rooms. NIKO walked abandoned liquidity pools there and learned the lost packs had followed false alphas. A wolf without a pack is dangerous. A pack without loyalty is doomed."
+    },
+    {
+      "id": "toshimart",
+      "sealed": false,
+      "unlockChapter": 2,
+      "category": "Locations",
+      "title": "ToshiMart",
+      "summary": "Part market, part myth, part battlefield. Every aisle held coins, memes, stickers, banners, and dreams wrapped in ticker symbols. Neon signs buzzed over crypto cats, frogs, dogs, bulls, bears, and creatures with no name. Some were legends. Some were scams. Some were still deciding. At the center stood an old vending machine nobody claimed, under three flickering blue words: CHOOSE YOUR CHAIN. NIKO pressed Base, howled, and the first howl went out. Later the old dog gave him a name the trenches could shout."
+    },
+    {
+      "id": "the-rug-fields",
+      "sealed": false,
+      "unlockChapter": 5,
+      "category": "Locations",
+      "title": "The Rug Fields",
+      "summary": "Beyond ToshiMart, beyond the first chat, beyond the safe glow of Base, a dead zone where broken tickers grew like weeds. Names were carved into stone, floated like corrupted banners, or repeated with tiny changes: MOON, SAFE, INU, AI, PEPE, BASE, DOG, CAT, ROCKET, X. NIKO walked dead pools, locked launch chats, vanished websites, and dev wallets moving like thieves. Whispers said every token dies. He left no trophy. Only a warning, and small blue flames that revealed instead of consuming."
     },
     {
       "id": "the-three-marks",
@@ -38,7 +86,7 @@
       "unlockChapter": 1,
       "category": "Artifacts",
       "title": "The Three Marks",
-      "summary": "On the wolf's forehead were three blue marks. The first chapter names them as the marks that would become legend: Ethereum, Base, and Loyalty."
+      "summary": "On the wolf's forehead were three blue marks. Chapter 1 names them as the marks that would become legend: Ethereum, Base, and Loyalty. In ToshiMart they pulsed when NIKO looked at Base, and the old dog said they were not decorations. Ethereum is the old foundation. Base is the new ground: fast enough for the pack, cheap enough for the small wallet, strong enough for builders who want more than noise. Loyalty did not flash. It burned. Heavier than hype, older than memes, stronger than fear."
     },
     {
       "id": "diamond-paws",
@@ -46,21 +94,30 @@
       "unlockChapter": 1,
       "category": "Artifacts",
       "title": "Diamond Paws",
-      "summary": "The trenches already knew diamond hands as pain with purpose. Diamond Paws was different. Before NIKO, few understood what Diamond Paws meant."
+      "summary": "The trenches already knew diamond hands as pain with purpose. Diamond Paws was different. Before NIKO, few understood what it meant. Hands could panic and click sell. Paws carried weight, crossed rough ground, and stayed planted when storms came. The phrase began as a joke from a tiny wallet: \"Diamond paws only.\" After the first red candle it became a law. Do not betray the pack for fear. Do not vanish when work begins. Do not confuse a dip with death. Stand where you said you would stand. PawOne later put it cleanly: Diamond Paws is about not betraying the pack."
     },
     {
-      "id": "sealed-chapter-2",
-      "sealed": true,
+      "id": "the-blue-flame",
+      "sealed": false,
       "unlockChapter": 2,
-      "category": "Classified",
-      "teaser": "Unlocks when the Alpha drops Chapter 2."
+      "category": "Artifacts",
+      "title": "The Blue Flame",
+      "summary": "The flame on NIKO's tail lit the path behind him and never burned what it touched. It was not ordinary fire. It did not consume. It revealed. Over a broken contract it showed the hidden mint function. Near a fake renounce it turned sharp and bright. Across a liquidity trap the three blue marks pulsed. In the Rug Fields it erupted, and hidden wallets appeared beneath the soil. Where his paws had touched the ground, small blue flames kept burning. Not consuming. Revealing."
     },
     {
-      "id": "sealed-chapter-5",
+      "id": "choose-your-chain",
+      "sealed": false,
+      "unlockChapter": 2,
+      "category": "Artifacts",
+      "title": "Choose Your Chain",
+      "summary": "At the center of ToshiMart stood an old vending machine covered in stickers, tickers, wallet addresses, and scratched-out promises. Nobody knew who built it. Nobody knew why it still worked. Above it, three words flickered in blue: CHOOSE YOUR CHAIN. Ethereum glowed in silver. Solana flashed in purple and green. Base pulsed in blue. When NIKO pressed Base, no token fell. The floor opened into a circle of blue light, a voice asked why he chose Base, and he answered the only way a wolf could. He howled."
+    },
+    {
+      "id": "sealed-chapter-7",
       "sealed": true,
-      "unlockChapter": 5,
+      "unlockChapter": 7,
       "category": "Classified",
-      "teaser": "Unlocks when the Alpha drops Chapter 5."
+      "teaser": "Unlocks when the Alpha drops Chapter 7."
     },
     {
       "id": "sealed-chapter-10",
