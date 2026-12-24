@@ -1,0 +1,154 @@
+/* The Howl. Shares the site shell in styles.css; the ember colour is only for danger. */
+body.howl-page {
+  --ember: #ff8a4c;
+  --ember-line: rgba(255, 138, 76, .45);
+}
+
+.howl-page main { display: block; }
+.howl-home { color: inherit; text-decoration: none; }
+.howl-page .section { padding: 44px 20px; }
+.howl-page .section > p { max-width: 66ch; line-height: 1.6; color: #c5d4ff; }
+
+.howl-hero {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 56px;
+  padding-bottom: 48px;
+}
+
+.howl-copy, .siren { min-width: 0; }
+
+.howl-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ember);
+}
+
+.howl-status span {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ember);
+}
+
+.howl-hero h1 {
+  margin: 16px 0;
+  font-size: clamp(36px, 5.4vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+
+.howl-hero h1 em { font-style: normal; color: #67e8f9; }
+.howl-hero .lead { max-width: 52ch; line-height: 1.55; }
+
+.howl-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.howl-play { background: transparent; font: inherit; font-weight: 600; cursor: pointer; }
+
+/* Alarm */
+.siren { position: relative; margin: 0; display: grid; justify-items: center; }
+
+.siren-rings { position: absolute; inset: 0 0 34px; display: grid; place-items: center; }
+
+.siren-rings i {
+  grid-area: 1 / 1;
+  width: 300px;
+  aspect-ratio: 1;
+  border: 2px solid var(--ember-line);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.siren.is-howling .siren-rings i { animation: howl-ring 2.4s ease-out 2; }
+.siren.is-howling .siren-rings i:nth-child(2) { animation-delay: .5s; }
+.siren.is-howling .siren-rings i:nth-child(3) { animation-delay: 1s; }
+
+@keyframes howl-ring {
+  0% { transform: scale(.7); opacity: .9; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.alarm {
+  position: relative;
+  width: min(100%, 350px);
+  padding: 20px;
+  border: 1px solid var(--ember-line);
+  border-radius: 22px;
+  background: #131a30;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+}
+
+.alarm-top { display: flex; align-items: center; gap: 12px; }
+.alarm-top img { border-radius: 12px; }
+.alarm-top div { flex: 1; display: flex; justify-content: space-between; align-items: baseline; }
+.alarm-top strong { color: var(--ember); font-weight: 800; letter-spacing: .04em; }
+.alarm-top span { font-size: 13px; color: #9ab3ff; }
+.alarm p { margin: 14px 0 0; line-height: 1.45; }
+.alarm-main { font-weight: 600; }
+.alarm-sum b { display: block; font-size: 44px; line-height: 1; letter-spacing: -.03em; color: #fff; }
+.alarm .alarm-do { padding-top: 14px; border-top: 1px solid rgba(154, 179, 255, .2); font-size: 14px; color: #c5d4ff; }
+.siren figcaption { margin-top: 14px; font-size: 13px; color: #9ab3ff; }
+
+/* Why */
+.howl-split { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+.howl-split p { margin: 0; line-height: 1.6; color: #c5d4ff; }
+.howl-split .howl-fact { padding: 20px; border-radius: 14px; background: rgba(14, 23, 51, .8); border: 1px solid #1b2b63; }
+.howl-fact b { display: block; margin-bottom: 6px; font-size: 24px; color: #fff; }
+.howl-page main p a { color: #67e8f9; }
+
+/* Steps */
+.howl-steps { list-style: none; counter-reset: s; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.howl-steps li { counter-increment: s; border-top: 2px solid #2b9eff; padding-top: 14px; }
+.howl-steps li::before { content: counter(s); font-weight: 800; color: #67e8f9; }
+.howl-steps li:last-child { border-color: var(--ember); }
+.howl-steps li:last-child::before { color: var(--ember); }
+.howl-steps h3 { margin: 8px 0 6px; font-size: 18px; }
+.howl-steps p { margin: 0; font-size: 15px; line-height: 1.5; color: #c5d4ff; }
+
+/* Rules */
+.howl-page .howl-warning { max-width: none; padding: 16px 18px; border: 1px solid var(--ember-line); border-radius: 14px; background: rgba(255, 138, 76, .08); color: #ffe3d3; }
+.howl-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 24px; }
+.howl-rules h3 { margin: 0 0 10px; font-size: 18px; }
+.howl-rules ul { margin: 0; padding-left: 20px; color: #c5d4ff; }
+.howl-rules li { margin: 9px 0; line-height: 1.45; }
+
+/* Plan */
+.howl-plan { list-style: none; margin: 24px 0; padding: 0; }
+.howl-plan li { display: grid; grid-template-columns: 90px 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid #1b2b63; }
+.howl-plan .when { font-weight: 800; color: #9ab3ff; }
+.howl-plan .is-now .when { color: var(--ember); }
+.howl-plan h3 { margin: 0 0 6px; font-size: 20px; }
+.howl-plan p { margin: 0; max-width: 62ch; line-height: 1.5; color: #c5d4ff; }
+.howl-plan .gate { margin-top: 6px; font-size: 14px; color: #9ab3ff; }
+
+.howl-today { padding: 30px; border-radius: 20px; border: 1px solid #1b2b63; background: rgba(14, 23, 51, .8); }
+.howl-today p { max-width: 64ch; line-height: 1.6; color: #c5d4ff; }
+
+/* Home page band */
+.howl-band { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 26px 28px; border: 1px solid rgba(255, 138, 76, .45); border-radius: 20px; background: rgba(19, 26, 48, .85); }
+.howl-band h2 { margin: 0 0 8px; }
+.howl-band h2::after { display: none; }
+.howl-band p { margin: 0; max-width: 60ch; line-height: 1.55; color: #c5d4ff; }
+.howl-band .howl-status { margin-bottom: 8px; color: #ff8a4c; }
+.howl-band .howl-status span { background: #ff8a4c; }
+.howl-band .btn { flex: none; }
+
+@media (max-width: 900px) {
+  .howl-hero { grid-template-columns: 1fr; padding-top: 32px; }
+  .howl-steps { grid-template-columns: 1fr 1fr; }
+  .howl-split, .howl-rules { grid-template-columns: 1fr; gap: 24px; }
+  .howl-band { flex-direction: column; align-items: flex-start; margin: 0 16px; padding: 24px 20px; }
+}
+
+@media (max-width: 520px) {
+  .howl-steps { grid-template-columns: 1fr; }
+  .howl-plan li { grid-template-columns: 1fr; gap: 6px; }
+  .howl-today { padding: 22px 18px; }
+}
