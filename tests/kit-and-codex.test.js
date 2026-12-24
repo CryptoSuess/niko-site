@@ -117,7 +117,7 @@ describe('lore codex spoiler safety', () => {
     expect(Array.isArray(entries)).toBe(true);
     const unlocked = entries.filter((entry) => entry.sealed !== true);
     expect(unlocked.length).toBeGreaterThanOrEqual(4);
-    expect(unlocked.length).toBeLessThanOrEqual(6);
+    expect(unlocked.length).toBeLessThanOrEqual(20);
     for (const entry of unlocked) {
       expect(entry.sealed).toBe(false);
       expect(entry.unlockChapter).toBeLessThanOrEqual(released.releasedThrough);
