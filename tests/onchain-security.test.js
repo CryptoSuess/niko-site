@@ -46,6 +46,10 @@ const PROOFS = [
     label: 'Official Telegram',
     href: 'https://t.me/NikoTokenOfficial',
   },
+  {
+    label: 'Official Discord',
+    href: 'https://discord.gg/z5SnBqvSRt',
+  },
 ];
 
 const ORACLE_SHA256 = {
