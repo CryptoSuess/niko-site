@@ -284,7 +284,7 @@ document.querySelectorAll('.copy[data-copy]').forEach(btn => {
 });
 
 // --- Floating CTA (mobile). The saga reader has its own chapter pager.
-if (!document.body.classList.contains('saga-page') && !document.body.classList.contains('paper-page') && !document.body.classList.contains('kit-page')) {
+if (!document.body.classList.contains('saga-page') && !document.body.classList.contains('paper-page') && !document.body.classList.contains('kit-page') && !document.body.classList.contains('howl-page')) {
   (function mountFloatCTA() {
     const cta = document.createElement('a');
     cta.className = 'float-cta';
@@ -296,7 +296,7 @@ if (!document.body.classList.contains('saga-page') && !document.body.classList.c
 
 // --- Keyboard shortcuts: W = Wolf Paper, B = Buy, C = Chart
 document.addEventListener('keydown', (e) => {
-  if (document.body.classList.contains('saga-page') || document.body.classList.contains('paper-page') || document.body.classList.contains('kit-page')) return;
+  if (document.body.classList.contains('saga-page') || document.body.classList.contains('paper-page') || document.body.classList.contains('kit-page') || document.body.classList.contains('howl-page')) return;
   if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
   const k = e.key.toLowerCase();
   if (k === 'w') window.location.href = URLS.wolfpaper;
