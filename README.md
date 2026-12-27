@@ -36,6 +36,12 @@ git commit -m "Release saga chapter 2"
 git push
 ```
 
+## Niko World
+
+`/world/` is a 3D world that runs in a browser, on a phone and in VR (WebXR). It is plain JavaScript with no build step; three.js is kept in `world/lib/`. Developer notes, including how to add a gate to another world, are in `world/README.md`.
+
+It reads `chapters/released.json`, so the Saga stones update when a chapter is released, and it shows the Castle Guardian top scores when the leaderboard is on. The token facts on the Vault signs are written in `world/scene.js`; update them there if they change on the home page.
+
 ## The Game
 
 `/play/` is NIKO: Castle Guardian. Those files are a build: the source is a separate project, and `npm run export-site -- /path/to/niko-site` there refreshes both `play/` and `functions/_castle-rules.js`. Don't edit either by hand.
