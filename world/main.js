@@ -3,6 +3,11 @@ import * as THREE from './lib/three.module.js';
 import { buildWorld } from './scene.js';
 import { panel } from './kit.js';
 import { createBooth } from './booth.js';
+import { createRugs } from './rugs.js';
+import { createPaws } from './paws.js';
+import { createPack } from './pack.js';
+import { createMusic } from './music.js';
+import { load, save, clear } from './store.js';
 
 const $ = (id) => document.getElementById(id);
 const EYE = 1.65, LIMIT = 75;
@@ -22,7 +27,7 @@ $('stage').appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.08, 600);
 const rig = new THREE.Group(); // the player: moving this moves you, in VR too
-rig.position.set(0, 0, 11);
+rig.position.set((Math.random() - 0.5) * 3, 0, 11);
 camera.position.y = EYE;
 rig.add(camera);
 scene.add(rig);
@@ -44,6 +49,8 @@ function tone(freqs, dur, { type = 'sawtooth', gain = 0.12, delay = 0 } = {}) {
 const sfx = (name) => {
   if (name === 'howl') tone([230, 520, 500, 260], 2.1, { gain: 0.16 });
   if (name === 'pack') [[260, 560, 300], [200, 430, 230], [320, 690, 380]].forEach((f, i) => tone(f, 1.9, { gain: 0.07, delay: i * 0.25 }));
+  if (name === 'pop') tone([620, 180], 0.18, { type: 'square', gain: 0.07 });
+  if (name === 'bad') tone([200, 110], 0.4, { gain: 0.1 });
   if (name === 'mark') [523, 659, 784, 1046].forEach((f, i) => tone([f, f], 0.5, { type: 'triangle', gain: 0.1, delay: i * 0.1 }));
 };
 
@@ -84,7 +91,9 @@ function go(url, label) {
     session.end().then(() => location.assign(url));
   } else location.assign(url);
 }
+let rugs = null;
 const world = buildWorld(scene, {
+  gameOn: () => rugs?.playing,
   sfx, toast, howl, go,
   photo: () => {
     if (renderer.xr.isPresenting) toast('The photo booth works outside VR.');
@@ -98,7 +107,63 @@ const world = buildWorld(scene, {
   copy: (text) => navigator.clipboard?.writeText(text).then(() => toast('Contract address copied'), () => toast(text)) ?? toast(text),
 });
 
-const booth = createBooth({ renderer, scene, hide: [...world.photoHide, vrToast] });
+// ---------- games, collectables and other players ----------
+const here = new THREE.Vector3();
+const extrasApi = {
+  sfx, toast,
+  onHowl: (f) => howlers.push(f),
+  position: () => camera.getWorldPosition(here),
+  heading: () => { camera.getWorldQuaternion(q); forward.set(0, 0, -1).applyQuaternion(q); return Math.atan2(-forward.x, -forward.z); },
+  face: faceTo,
+  inVR: () => renderer.xr.isPresenting,
+  started: () => started,
+  celebrate: () => world.celebrate(),
+  paws: (n, of) => { $('paws').textContent = `🐾 ${n}/${of}`; },
+  online: (n) => { $('online').textContent = `🐺 ${n} here`; $('online').hidden = false; },
+};
+rugs = createRugs({ scene, targets: world.targets, api: extrasApi });
+const paws = createPaws({ scene, api: extrasApi });
+const pack = createPack({ scene, api: extrasApi });
+
+// ---------- music ----------
+const music = createMusic();
+let musicOn = load('music', true);
+function setMusic(on) {
+  musicOn = on; save('music', on);
+  $('sound').textContent = on ? '🔊 Music' : '🔇 Music';
+  music.set(audio, on);
+}
+$('sound').addEventListener('click', () => setMusic(!musicOn));
+
+// ---------- fast travel ----------
+const PLACES = [['Plaza', 0, 11, 0], ['ToshiMart', -31, 0, Math.PI / 2], ['Rug Fields', 23, 0, -Math.PI / 2], ['Rug Blaster', 30, 0, -Math.PI / 2],
+  ['Castle Guardian', 0, -33, 0], ['Saga Stones', -23, 26.5, 2.43], ['The Vault', 22, 25.5, -2.43], ['Pack Fire', 0, 30, Math.PI], ['Photo Booth', -12.5, 11, 0]];
+function faceTo(x, z, facing) {
+  if (renderer.xr.isPresenting) {
+    // turn the play space so the headset ends up looking the right way
+    rig.rotation.y += facing - extrasApi.heading();
+    rig.updateMatrixWorld(true);
+    camera.getWorldPosition(head);
+    rig.position.x += x - head.x; rig.position.z += z - head.z;
+  } else {
+    rig.position.set(x, 0, z); yaw = facing; pitch = 0.03;
+  }
+}
+const toggleMap = (open = $('map').hidden) => { $('map').hidden = !open; keys.clear(); };
+$('places').replaceChildren(...PLACES.map(([name, x, z, facing]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = name;
+  b.addEventListener('click', () => { toggleMap(false); rugs.stop(); faceTo(x, z, facing); if (name === 'Rug Blaster') rugs.start(); });
+  return b;
+}));
+$('mapBtn').addEventListener('click', () => toggleMap());
+$('mapClose').addEventListener('click', () => toggleMap(false));
+$('reset').addEventListener('click', () => {
+  if (!confirm('Clear your marks, paws and best score on this device?')) return;
+  clear(); location.reload();
+});
+
+const booth = createBooth({ renderer, scene, hide: [...world.photoHide, vrToast], extraHoodie: () => paws.done });
 function openBooth() {
   keys.clear();
   booth.open();
@@ -149,6 +214,8 @@ let look = null;
 const el = renderer.domElement;
 addEventListener('keydown', (e) => {
   if (booth.isOpen) { if (e.code === 'Escape') booth.close(); return; }
+  if (e.target instanceof HTMLInputElement) return;
+  if (started && (e.code === 'KeyM' || (e.code === 'Escape' && !$('map').hidden))) return toggleMap();
   if (!started || e.ctrlKey || e.metaKey || e.altKey) return;
   keys.add(e.code);
   $('hint').textContent = '';
@@ -198,6 +265,8 @@ function start() {
   started = true;
   $('intro').hidden = true;
   $('hud').hidden = false;
+  setMusic(musicOn);
+  pack.beat();
 }
 $('enter').addEventListener('click', start);
 
@@ -310,7 +379,7 @@ function frame() {
     headsetInput(dt);
   } else {
     camera.rotation.set(pitch, yaw, 0, 'YXZ');
-    if (started && !booth.isOpen) {
+    if (started && !booth.isOpen && $('map').hidden && $('post').hidden) {
       const k = (a, b) => (keys.has(a) || keys.has(b) ? 1 : 0);
       const strafe = k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft') + stick.dx;
       const ahead = k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown') - stick.dy;
@@ -318,6 +387,9 @@ function frame() {
     }
   }
   world.update(t, dt);
+  rugs.update(t, dt);
+  if (started) paws.update(t);
+  pack.update(t, dt);
   renderer.render(scene, camera);
 }
 renderer.setAnimationLoop(frame);
@@ -328,5 +400,5 @@ $('enter').textContent = 'Enter the world';
 window.__niko = {
   renderer, rig, world, start,
   look: (x, z, ry, rx = 0) => { rig.position.set(x, 0, z); yaw = ry; pitch = rx; },
-  howl, booth,
+  howl, booth, rugs, paws, pack, faceTo,
 };

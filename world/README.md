@@ -21,7 +21,17 @@ Headsets need HTTPS, so test VR on the Cloudflare preview link for your branch.
 | `scene.js` | Every place in the world and the three-mark quest |
 | `kit.js` | Materials, mesh merging, signs, the wolf character |
 | `booth.js` | Photo booth: places, poses, hoodie colours and meme lines |
+| `rugs.js` | Rug Blaster, the 60 second game |
+| `paws.js` | The 12 hidden Diamond Paws |
+| `pack.js` | Shows other players (no names, no chat) |
+| `music.js`, `store.js` | Background loop and saves in the browser |
 | `portals.json` | Gates to other sites and worlds |
+
+## The server side
+
+`functions/api/world/` holds the Rug Blaster board (`rugs`) and the shared world (`pack`). Both use the D1 binding `DB` described in the main README. Without it the game still works, and other players and the board stay hidden.
+
+Each visible player sends one request every 3 seconds, and each request writes to D1. Check the daily write limit of your Cloudflare plan before a big promotion.
 
 ## Add a gate to your own VR space
 

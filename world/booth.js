@@ -24,7 +24,7 @@ const LINES = [
   ['DEV SAID SOON', 'I SAID AWOO'], ['STILL HERE', 'STILL HOWLING'],
 ];
 
-export function createBooth({ renderer, scene, hide }) {
+export function createBooth({ renderer, scene, hide, extraHoodie }) {
   const $ = (id) => document.getElementById(id);
   const root = $('booth'), view = $('shot'), ctx = view.getContext('2d');
   view.width = view.height = SIZE;
@@ -118,7 +118,13 @@ export function createBooth({ renderer, scene, hide }) {
   $('bClose').addEventListener('click', close);
 
   return {
-    open() { root.hidden = false; snap(); },
+    open() {
+      if (extraHoodie?.() && !HOODIES.Diamond) {
+        HOODIES.Diamond = 0x67e8f9;
+        $('bHoodie').prepend(new Option('Diamond'));
+      }
+      root.hidden = false; snap();
+    },
     close,
     get isOpen() { return !root.hidden; },
   };

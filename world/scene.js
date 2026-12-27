@@ -1,5 +1,6 @@
 // The Niko World: every place comes from the Wolf Paper, the Saga and the codex.
 import * as THREE from './lib/three.module.js';
+import { load, save } from './store.js';
 import { C, toon, glow, Batch, box, cyl, cone, ball, panel, halo, wolf, animateWolf } from './kit.js';
 
 const CA = '0x422273666d77f504e30e2573c063c7c50cce8453';
@@ -186,9 +187,11 @@ export function buildWorld(scene, api) {
 
   // ---------- quest ----------
   const marks = { Base: false, Ethereum: false, Loyalty: false };
+  for (const name of load('marks', [])) if (name in marks) marks[name] = true;
   function earn(name) {
     if (marks[name]) return;
     marks[name] = true;
+    save('marks', Object.keys(marks).filter((k) => marks[k]));
     api.sfx('mark');
     const n = Object.values(marks).filter(Boolean).length;
     api.toast(n === 3 ? 'All three marks. Diamond Paws forever.' : `Mark of ${name} earned (${n}/3)`);
@@ -258,7 +261,7 @@ export function buildWorld(scene, api) {
       gone = Math.max(0, gone - dt);
       const want = gone > 0 ? 0.001 : 1;
       shadow.scale.setScalar(shadow.scale.x + (want - shadow.scale.x) * Math.min(1, dt * 3));
-      shadow.visible = shadow.scale.x > 0.02;
+      shadow.visible = shadow.scale.x > 0.02 && !api.gameOn();
       shadow.position.y = Math.sin(t * 1.4) * 0.25;
       shadow.children[1].position.x = Math.sin(t * 3) * 0.2;
       eyes.forEach((e) => { e.scale.y = 0.5 + Math.abs(Math.sin(t * 2.2)); });
@@ -476,6 +479,9 @@ export function buildWorld(scene, api) {
     wolves.forEach((w) => animateWolf(w, t, howling > 0));
   });
 
+  api.marks(marks);
+  if (Object.values(marks).every(Boolean)) aurora.material.uniforms.power.value = 1.1;
+
   batch.build(scene);
-  return { colliders, targets, floors, update: (t, dt) => updates.forEach((u) => u(t, dt)), niko, photoHide: [niko, nikoSign] };
+  return { colliders, targets, floors, update: (t, dt) => updates.forEach((u) => u(t, dt)), niko, photoHide: [niko, nikoSign], celebrate };
 }
