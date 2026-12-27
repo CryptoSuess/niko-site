@@ -2,6 +2,7 @@
 import * as THREE from './lib/three.module.js';
 import { buildWorld } from './scene.js';
 import { panel } from './kit.js';
+import { createBooth } from './booth.js';
 
 const $ = (id) => document.getElementById(id);
 const EYE = 1.65, LIMIT = 75;
@@ -85,6 +86,10 @@ function go(url, label) {
 }
 const world = buildWorld(scene, {
   sfx, toast, howl, go,
+  photo: () => {
+    if (renderer.xr.isPresenting) toast('The photo booth works outside VR.');
+    else openBooth();
+  },
   onHowl: (f) => howlers.push(f),
   head: (v) => camera.getWorldPosition(v),
   marks: (m) => {
@@ -92,6 +97,13 @@ const world = buildWorld(scene, {
   },
   copy: (text) => navigator.clipboard?.writeText(text).then(() => toast('Contract address copied'), () => toast(text)) ?? toast(text),
 });
+
+const booth = createBooth({ renderer, scene, hide: [...world.photoHide, vrToast] });
+function openBooth() {
+  keys.clear();
+  booth.open();
+}
+$('photo').addEventListener('click', openBooth);
 
 // ---------- movement ----------
 function collide(p) {
@@ -136,6 +148,7 @@ const stick = { id: null, x: 0, y: 0, dx: 0, dy: 0 };
 let look = null;
 const el = renderer.domElement;
 addEventListener('keydown', (e) => {
+  if (booth.isOpen) { if (e.code === 'Escape') booth.close(); return; }
   if (!started || e.ctrlKey || e.metaKey || e.altKey) return;
   keys.add(e.code);
   $('hint').textContent = '';
@@ -273,6 +286,7 @@ renderer.xr.addEventListener('sessionstart', () => {
   camera.position.set(0, 0, 0); camera.rotation.set(0, 0, 0);
   rig.rotation.set(0, yaw, 0);
   keys.clear();
+  booth.close();
 });
 renderer.xr.addEventListener('sessionend', () => {
   yaw = rig.rotation.y; pitch = 0; rig.rotation.set(0, 0, 0);
@@ -296,7 +310,7 @@ function frame() {
     headsetInput(dt);
   } else {
     camera.rotation.set(pitch, yaw, 0, 'YXZ');
-    if (started) {
+    if (started && !booth.isOpen) {
       const k = (a, b) => (keys.has(a) || keys.has(b) ? 1 : 0);
       const strafe = k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft') + stick.dx;
       const ahead = k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown') - stick.dy;
@@ -314,5 +328,5 @@ $('enter').textContent = 'Enter the world';
 window.__niko = {
   renderer, rig, world, start,
   look: (x, z, ry, rx = 0) => { rig.position.set(x, 0, z); yaw = ry; pitch = rx; },
-  howl,
+  howl, booth,
 };

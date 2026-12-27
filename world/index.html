@@ -33,6 +33,15 @@
     #hint { position: fixed; left: 50%; top: 58px; transform: translateX(-50%); font-weight: 800; text-shadow: 0 2px 6px #000; pointer-events: none; white-space: nowrap; }
     #stick { position: fixed; width: 100px; height: 100px; margin: -50px; border-radius: 50%; border: 2px solid rgba(103,232,249,.6); pointer-events: none; }
     #knob { position: absolute; left: 28px; top: 28px; width: 44px; height: 44px; border-radius: 50%; background: rgba(103,232,249,.7); }
+    #photo { position: fixed; right: 16px; bottom: calc(90px + env(safe-area-inset-bottom)); }
+    #booth { position: fixed; inset: 0; z-index: 5; overflow: auto; background: rgba(5,9,26,.93); display: flex; padding: 14px; }
+    #booth .box { margin: auto; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: center; }
+    #shot { width: min(92vw, 78vh, 640px); aspect-ratio: 1; border-radius: 16px; border: 2px solid #67e8f9; }
+    .controls { display: grid; gap: 10px; width: min(92vw, 300px); }
+    .controls label { display: grid; gap: 4px; font-size: .85rem; font-weight: 700; }
+    .controls label.row { display: flex; gap: 8px; }
+    .controls select, .controls input[type=text] { font: inherit; font-size: 1rem; padding: 9px; border-radius: 10px; border: 1px solid #33426e; background: #0d1633; color: #eef3ff; }
+    .controls button { padding: 10px 16px; font-size: .9rem; margin: 3px; }
   </style>
 </head>
 <body>
@@ -43,9 +52,30 @@
     <div id="top"><button id="vrHud" class="vr-only" type="button" hidden>Enter VR</button><a class="ghost" href="/">Back to site</a></div>
     <div id="hint"></div>
     <button id="howl" type="button">🐺 Howl</button>
+    <button id="photo" type="button">📸 Photo</button>
     <div id="stick" hidden><div id="knob"></div></div>
   </div>
   <div id="toast" role="status"></div>
+
+  <div id="booth" role="dialog" aria-label="Photo booth" hidden>
+    <div class="box">
+      <canvas id="shot" aria-label="Your photo"></canvas>
+      <div class="controls">
+        <label>Place<select id="bSpot"></select></label>
+        <label>Pose<select id="bPose"></select></label>
+        <label>Your hoodie<select id="bHoodie"></select></label>
+        <label class="row"><input id="bMe" type="checkbox" checked> Put my wolf in</label>
+        <label>Top text<input id="bTop" type="text" maxlength="28" autocomplete="off"></label>
+        <label>Bottom text<input id="bBottom" type="text" maxlength="28" autocomplete="off"></label>
+        <div>
+          <button id="bMeme" type="button">Meme text</button>
+          <button id="bSave" class="primary" type="button">Save photo</button>
+          <button id="bShare" type="button" hidden>Share</button>
+          <button id="bClose" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div id="intro">
     <div>

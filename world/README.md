@@ -20,6 +20,7 @@ Headsets need HTTPS, so test VR on the Cloudflare preview link for your branch.
 | `main.js` | Desktop, phone and headset controls, sound, render loop |
 | `scene.js` | Every place in the world and the three-mark quest |
 | `kit.js` | Materials, mesh merging, signs, the wolf character |
+| `booth.js` | Photo booth: places, poses, hoodie colours and meme lines |
 | `portals.json` | Gates to other sites and worlds |
 
 ## Add a gate to your own VR space

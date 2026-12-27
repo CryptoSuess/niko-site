@@ -175,6 +175,15 @@ export function buildWorld(scene, api) {
     block(px + ox, pz + oz, 0.25);
   });
 
+  // ---------- photo booth ----------
+  {
+    const X = -12.5, Z = 7;
+    for (const s of [-1.3, 1.3]) batch.add(cyl(0.09, 0.11, 3, 8), toon(C.gold, 0.3), X - s * 0.45, 1.5, Z - s * 0.9);
+    const booth = sign({ title: '📸 PHOTO BOOTH', body: 'Pose with Niko. Make a meme.', width: 2.6, height: 1.3, accent: '#ffd166', titleSize: 56 }, X, 2.3, Z, 0, 2);
+    use(booth, 'Open the photo booth', () => api.photo());
+    block(X, Z, 1.2);
+  }
+
   // ---------- quest ----------
   const marks = { Base: false, Ethereum: false, Loyalty: false };
   function earn(name) {
@@ -468,5 +477,5 @@ export function buildWorld(scene, api) {
   });
 
   batch.build(scene);
-  return { colliders, targets, floors, update: (t, dt) => updates.forEach((u) => u(t, dt)), niko };
+  return { colliders, targets, floors, update: (t, dt) => updates.forEach((u) => u(t, dt)), niko, photoHide: [niko, nikoSign] };
 }
