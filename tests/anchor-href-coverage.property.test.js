@@ -21,7 +21,7 @@ function getAnchors(filePath) {
 }
 
 describe('Property 2: All anchor elements have href attributes', () => {
-  const pages = ['index.html', 'wolfpaper.html', 'saga.html', 'kit.html'];
+  const pages = ['index.html', 'wolfpaper.html', 'saga.html', 'kit.html', 'howl.html'];
   const allAnchors = pages.flatMap((page) =>
     getAnchors(resolve(siteDir, page)).map((anchor) => ({ page, anchor }))
   );

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Howl — NIKO's Emergency Siren for Crypto</title>
+  <meta name="description"
+    content="When an app you used gets hacked, the wolf howls. A free alarm for exposed wallets, starting on Base. In development by the NIKO Pack." />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="canonical" href="https://thewolfofbase.xyz/howl" />
+  <meta property="og:title" content="The Howl — NIKO's Emergency Siren for Crypto" />
+  <meta property="og:description" content="When an app you used gets hacked, the wolf howls. Free, and in development by the NIKO Pack." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thewolfofbase.xyz/howl" />
+  <meta property="og:image" content="https://thewolfofbase.xyz/assets/niko-wolf.svg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="The Howl — NIKO's Emergency Siren for Crypto" />
+  <meta name="twitter:description" content="When an app you used gets hacked, the wolf howls. Free, and in development by the NIKO Pack." />
+  <meta name="twitter:image" content="https://thewolfofbase.xyz/assets/niko-wolf.svg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/niko-wolf.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/howl.css" />
+</head>
+
+<body class="howl-page">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <div class="starfield" aria-hidden="true">
+    <canvas id="starCanvas"></canvas>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand howl-home" href="/">
+        <img src="/assets/niko-wolf.svg" alt="" class="brand-logo" width="36" height="36" />
+        <span class="brand-name">$NIKO</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="links">
+        <a href="#how">How it works</a>
+        <a href="#rules">Rules</a>
+        <a href="#plan">The plan</a>
+        <a href="#today">Protect yourself today</a>
+        <a href="/#projects">Projects</a>
+        <a href="/howl.html" class="btn secondary" aria-current="page">🚨 The Howl</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="container howl-hero">
+      <div class="howl-copy">
+        <p class="howl-status"><span aria-hidden="true"></span>In development. Not protecting wallets yet.</p>
+        <h1>When danger hits the chain, <em>the wolf howls.</em></h1>
+        <p class="lead">Your phone warns you about a tornado. When a crypto app you used gets hacked, most people get no
+          warning at all. The Howl is a free alarm to change that, starting on Base.</p>
+        <div class="howl-actions">
+          <a class="btn primary" href="https://t.me/NikoTokenOfficial" target="_blank" rel="noopener">Follow the build on Telegram</a>
+          <button class="btn secondary howl-play" id="howlPlay" type="button">Hear the Howl</button>
+        </div>
+      </div>
+
+      <figure class="siren" id="siren">
+        <div class="siren-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="alarm">
+          <div class="alarm-top">
+            <img src="/assets/niko-wolf.svg" alt="" width="44" height="44" />
+            <div><strong>HOWL</strong><span>3:07 AM</span></div>
+          </div>
+          <p class="alarm-main">An app you used in March is being drained right now.</p>
+          <p class="alarm-sum"><b>$840</b> of yours is exposed</p>
+          <p class="alarm-do">Open your own wallet app and cancel its permission. We will never send you a link.</p>
+        </div>
+        <figcaption>Example alarm. The app and the amount are made up.</figcaption>
+      </figure>
+    </section>
+
+    <section id="why" class="section container">
+      <h2>Old permissions don't expire</h2>
+      <div class="howl-split">
+        <p>To use most crypto apps, you give them permission to move your tokens. That permission usually stays on after you
+          leave. If the app is hacked years later, the thief can use it to reach into your wallet.</p>
+        <p class="howl-fact"><b>478 wallets hit</b> On December 15, 2026, thieves took about $157,000 from PoolTogether users
+          through permissions left on contracts that launched in 2020.
+          <a href="https://revoke.cash/exploits/pooltogether" target="_blank" rel="noopener">Source: Revoke.cash</a></p>
+      </div>
+    </section>
+
+    <section id="how" class="section container">
+      <h2>How it will work</h2>
+      <ol class="howl-steps">
+        <li><h3>You add an address</h3><p>Just the public one. No wallet connection and no signature.</p></li>
+        <li><h3>The Pack spots danger</h3><p>Two people check the evidence on the chain before any alarm goes out.</p></li>
+        <li><h3>NIKO checks you</h3><p>If the hacked app can't reach your tokens, your phone stays quiet.</p></li>
+        <li><h3>The wolf howls</h3><p>If it can, you hear how much is exposed and what to do about it.</p></li>
+      </ol>
+    </section>
+
+    <section id="rules" class="section container">
+      <h2>How to spot a fake Howl</h2>
+      <p class="howl-warning"><strong>There is no Howl bot yet.</strong> Any account claiming to be one today is a scam. When it
+        launches, its name will be posted on this page first.</p>
+      <div class="howl-rules">
+        <div>
+          <h3>A real Howl will never</h3>
+          <ul>
+            <li>Send you a link</li>
+            <li>Ask you to connect a wallet or sign anything</li>
+            <li>Ask for your seed phrase or private key</li>
+            <li>Ask for money or tokens</li>
+          </ul>
+        </div>
+        <div>
+          <h3>The Pack's promise</h3>
+          <ul>
+            <li>The alarm is free, and you don't need to own NIKO</li>
+            <li>We never hold or move your funds</li>
+            <li>We never publish who is exposed while they're at risk</li>
+            <li>You can delete your data at any time</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan" class="section container">
+      <h2>The plan</h2>
+      <p>Each stage has to prove itself before we start the next. We'll post the results, good or bad.</p>
+      <ol class="howl-plan">
+        <li class="is-now"><span class="when">Now</span><div><h3>Rescue</h3><p>Study a past Base hack, find wallets that are still
+          exposed, and warn people by hand.</p><p class="gate">Moves on when at least 3 of the first 20 people warned make themselves safe.</p></div></li>
+        <li><span class="when">Next</span><div><h3>Siren</h3><p>A free Telegram bot for Base. Add your address and it watches for you.</p>
+          <p class="gate">Moves on after 100 wallets and 30 days with no false alarms.</p></div></li>
+        <li><span class="when">Then</span><div><h3>Pack</h3><p>Watch over your family's wallets too. Spotters earn ranks, and a live map
+          shows where the danger is.</p><p class="gate">Moves on after 1,000 wallets and one Save proven on the chain.</p></div></li>
+        <li><span class="when">Later</span><div><h3>Every pack, every chain</h3><p>Ethereum and similar chains, then Solana. Wallets and
+          apps can build The Howl into their own products.</p></div></li>
+      </ol>
+      <p class="muted">Plans can change. Nothing here is a promise about the price of NIKO.</p>
+    </section>
+
+    <section id="limits" class="section container">
+      <h2>What it can't do</h2>
+      <p>The Howl won't beat every thief. Some attacks finish in minutes, before anyone can be warned. It can't recover stolen
+        money, and it can't help if someone already has your seed phrase. It's one more layer, and your own habits still matter most.</p>
+    </section>
+
+    <section id="today" class="section container">
+      <div class="howl-today">
+        <h2>Don't wait for us. Check your wallet today.</h2>
+        <p>These independent tools show which apps can still move your tokens. Type the address in yourself, look for apps you
+          no longer use, and cancel them. Cancelling costs a small network fee.</p>
+        <div class="howl-actions">
+          <a class="btn secondary" href="https://basescan.org/tokenapprovalchecker" target="_blank" rel="noopener">BaseScan approval checker</a>
+          <a class="btn secondary" href="https://revoke.cash/" target="_blank" rel="noopener">Revoke.cash</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container foot-inner">
+      <a class="brand howl-home" href="/">
+        <img src="/assets/niko-wolf.svg" class="brand-logo small" alt="" width="28" height="28" />
+        <span class="brand-name">$NIKO</span>
+      </a>
+      <div class="foot-right">© <span id="year"></span> NIKO — The Wolf of Base.</div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/howl.js"></script>
+</body>
+
+</html>
