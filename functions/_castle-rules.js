@@ -1,4 +1,6 @@
 // Made by "npm run export-site" in the NIKO Castle Guardian project. Do not edit by hand.
+// Fingerprint of the game code that scores runs. Submissions from any other build are refused.
+export const GAME_VERSION = "90df8263b047";
 // For each wave a run can end on: lowest and highest possible score, and least seconds to get there.
 export const WAVES = [
   {"castle":"Moonhold Keep","wave":1,"min":0,"max":1170,"seconds":0},

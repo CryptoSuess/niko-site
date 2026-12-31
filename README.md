@@ -38,14 +38,18 @@ git push
 
 ## The Game
 
-`/play/` is NIKO: Castle Guardian. Those files are a build: the source is a separate project, and `npm run export-site -- /path/to/niko-site` there refreshes both `play/` and `functions/_castle-rules.js`. Don't edit either by hand.
+`/play/` is NIKO: Castle Guardian, with a weekly NIKO prize board. The files in `play/`, `functions/_castle-rules.js` and `functions/_wallet.js` are built by the game project (`npm run export-site -- /path/to/niko-site`); don't edit them by hand. Prize amounts and the first prize week are in `functions/_castle-prizes.js`.
 
-The leaderboard runs on Pages Functions in `functions/api/castle/` with a D1 database. To switch it on, once:
+**How it works.** Players sign in with their wallet (a free Sign-In with Ethereum message), play a run on a seed the server hands out, and enter it. Every run records its inputs. Weeks run Monday to Monday, UTC. The site does quick checks on each entry; the full check, replaying each top run and comparing the score, is done by the payout script in the game project before anything is paid.
 
-1. Cloudflare dashboard → Storage & Databases → D1 → create a database, for example `niko-castle`.
-2. Workers & Pages → the `niko` project → Settings → Bindings → add a D1 database binding named `DB` that points to it. Add it for Production, and for Preview too if you want to test branches.
-3. Redeploy. Tables are created on first use. Until then the game works and just hides the leaderboard.
+**Set up, once, in Cloudflare (Workers & Pages → `niko` → Settings):**
 
-The server only accepts a score that came from a run it started, that took long enough, and that falls inside what the game can produce for that wave. That stops casual faking, not a determined cheater, so check the top scores by hand before giving out prizes.
+1. Bindings: add a D1 database binding named `DB` (Storage & Databases → D1 → create one, for example `niko-castle`). Production, and Preview if you want to test branches.
+2. Variables and Secrets: add a **secret** named `ADMIN_KEY`, a long random value (at least 24 characters). Keep it to yourself: it lets the payout script read replays and publish results.
+3. Redeploy. Tables are created on first use.
 
-To remove an entry, run this in the D1 console: `DELETE FROM castle_scores WHERE name_key = 'name in lowercase';`
+**Every Monday:** in the game project, set `ADMIN_KEY` and run `npm run payouts`. It writes `payouts/<week>.csv` (wallet, amount) and lists any runs it removed. Send the NIKO yourself, then run `npm run payouts -- --publish --tx <transaction hash>` so the board shows the checked winners and links the payment.
+
+**Don't change gameplay mid-week.** A run can only be replayed by the exact game code that played it, and the site refuses runs from older builds. Ship balance changes between weeks.
+
+To remove a player by hand, run this in the D1 console: `DELETE FROM castle_entries WHERE address = '0x...';`
